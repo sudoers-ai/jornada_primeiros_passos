@@ -16,4 +16,6 @@ Regras:
 * Tudo se confere em menos de um segundo, sem Docker: é a disciplina para testar a Jornada de ponta a ponta.
 
 Testar: `make testar-cenarios` (abre, reprova, pede as dicas e desfaz) e `make testar-cenarios s=PASTA`
+
+A dica 3 é a receita: blocos `bash` que, colados no terminal da disciplina, resolvem o chamado (com o `cd` até a pasta do chamado e a volta). `make testar-dicas` segue cada uma ao pé da letra numa cópia e confere. Onde o aluno troca algo na mão, use os marcadores que o teste conhece: `Nome Sobrenome` (p1) e `a1b2c3d` (s2).
 (roda `PASTA/<c>.sh`, a solução, e confere que passa).

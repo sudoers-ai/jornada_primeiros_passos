@@ -8,7 +8,7 @@
 .DEFAULT_GOAL := ajuda
 SHELL := /bin/bash
 
-.PHONY: ajuda verificar status conferir saudacao limpar cenario dica cenarios testar-cenarios
+.PHONY: ajuda verificar status conferir saudacao limpar cenario dica cenarios testar-cenarios testar-dicas
 
 ajuda:       ## mostra esta ajuda
 	@echo ""
@@ -48,3 +48,6 @@ cenarios:    ## os chamados do dia a dia: abertos, resolvidos e as dicas vistas
 
 testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA testa tambem as solucoes
 	@bash scripts/testar_cenarios.sh $(s)
+
+testar-dicas: ## (manutencao) segue a dica 3 de cada chamado ao pe da letra, numa copia, e confere (c=s1 so um)
+	@bash scripts/testar_dicas.sh $(c)
