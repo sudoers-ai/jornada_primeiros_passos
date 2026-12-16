@@ -161,7 +161,6 @@ conferir() {
 
 case "${1:-}" in
   abrir|conferir)
-    docker info >/dev/null 2>&1 || { echo -e "${R}❌ O Docker não está respondendo. Ele está aberto? (make verificar)${F}"; exit 1; }
     "$1" "$(echo "${2:-}" | tr 'A-Z' 'a-z')" ;;
   dica)   dica "$(echo "${2:-}" | tr 'A-Z' 'a-z')" ;;
   listar) listar ;;
