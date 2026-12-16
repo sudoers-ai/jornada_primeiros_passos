@@ -9,6 +9,12 @@
 
 ## Como resolver
 
-1. Veja o que mudou na sua cópia: `git status`
-2. Peça ao git a versão do curso.
-3. Confira: `make conferir c=j1`
+**1.** No terminal da disciplina, veja o que mudou na sua cópia:
+
+```bash
+git status
+```
+
+**2.** Peça ao git a versão do curso.
+
+**3.** Confira: `make conferir c=j1` (na Jornada, o botão **Conferir**).

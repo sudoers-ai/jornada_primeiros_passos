@@ -10,6 +10,19 @@
 
 ## Como resolver
 
-1. Entre: `cd chamados/p3_texto` e veja os ramos com `git branch`
-2. Crie o ramo, corrija e faça o commit.
-3. Volte (`cd ../..`) e confira: `make conferir c=p3`
+**1.** No terminal da disciplina, entre no repositório e veja os ramos:
+
+```bash
+cd chamados/p3_texto
+git branch
+```
+
+**2.** Crie o ramo, corrija e faça o commit.
+
+**3.** Volte para a pasta da disciplina:
+
+```bash
+cd ../..
+```
+
+**4.** Confira: `make conferir c=p3` (na Jornada, o botão **Conferir**).

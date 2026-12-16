@@ -10,6 +10,19 @@
 
 ## Como resolver
 
-1. Entre: `cd chamados/p2_site` e veja o último commit com `git log -p -1`
-2. Desfaça a mudança com um commit novo.
-3. Volte (`cd ../..`) e confira: `make conferir c=p2`
+**1.** No terminal da disciplina, entre no repositório e veja o último commit:
+
+```bash
+cd chamados/p2_site
+git log -p -1
+```
+
+**2.** Desfaça a mudança com um commit novo.
+
+**3.** Volte para a pasta da disciplina:
+
+```bash
+cd ../..
+```
+
+**4.** Confira: `make conferir c=p2` (na Jornada, o botão **Conferir**).

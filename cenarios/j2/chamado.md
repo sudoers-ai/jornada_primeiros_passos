@@ -9,6 +9,12 @@
 
 ## Como resolver
 
-1. Veja o arquivo: `cat saida/saudacao.txt`
-2. Ache o comando que gera a saudação (na Jornada, aba **Comandos**; no terminal, `make ajuda`).
-3. Confira: `make conferir c=j2`
+**1.** No terminal da disciplina, veja o arquivo:
+
+```bash
+cat saida/saudacao.txt
+```
+
+**2.** Ache o comando que gera a saudação (na Jornada, aba **Comandos**; no terminal, `make ajuda`).
+
+**3.** Confira: `make conferir c=j2` (na Jornada, o botão **Conferir**).

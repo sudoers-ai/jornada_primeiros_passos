@@ -10,6 +10,19 @@
 
 ## Como resolver
 
-1. Entre: `cd chamados/s2_calc` e rode `./teste.sh`
-2. Ache o primeiro commit que falha (um por um cansa: o git tem um jeito melhor).
-3. Volte (`cd ../..`), escreva o hash em `chamados/s2.txt` e confira: `make conferir c=s2`
+**1.** No terminal da disciplina, entre no repositório e rode o teste:
+
+```bash
+cd chamados/s2_calc
+./teste.sh
+```
+
+**2.** Ache o primeiro commit que falha (um por um cansa: o git tem um jeito melhor).
+
+**3.** Volte para a pasta da disciplina e escreva o hash em `chamados/s2.txt`:
+
+```bash
+cd ../..
+```
+
+**4.** Confira: `make conferir c=s2` (na Jornada, o botão **Conferir**).

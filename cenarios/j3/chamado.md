@@ -10,6 +10,12 @@
 
 ## Como resolver
 
-1. Veja o que o git acha: `git status`
-2. Mude o arquivo de lugar.
-3. Confira: `make conferir c=j3`
+**1.** No terminal da disciplina, veja o que o git acha:
+
+```bash
+git status
+```
+
+**2.** Mude o arquivo de lugar.
+
+**3.** Confira: `make conferir c=j3` (na Jornada, o botão **Conferir**).

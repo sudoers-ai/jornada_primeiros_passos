@@ -10,6 +10,19 @@
 
 ## Como resolver
 
-1. Entre: `cd chamados/s1_config` e tente: `git merge timeout`
-2. Resolva o conflito e termine o merge.
-3. Volte (`cd ../..`) e confira: `make conferir c=s1`
+**1.** No terminal da disciplina, entre no repositório e tente o merge:
+
+```bash
+cd chamados/s1_config
+git merge timeout
+```
+
+**2.** Resolva o conflito e termine o merge.
+
+**3.** Volte para a pasta da disciplina:
+
+```bash
+cd ../..
+```
+
+**4.** Confira: `make conferir c=s1` (na Jornada, o botão **Conferir**).
