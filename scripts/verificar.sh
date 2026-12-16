@@ -14,4 +14,4 @@ else echo -e "  ${C}ℹ️  Docker não encontrado: esta disciplina não usa, ma
 echo
 if [ "$falta" = 1 ]; then echo -e "${R}❌ Falta alguma coisa acima. Veja os pré-requisitos no README.${F}"; exit 1; fi
 mkdir -p saida && { git --version; make --version 2>/dev/null | sed -n 1p; date; } > saida/verificar.ok
-echo -e "${V}✅ Terreno pronto.${F} Continue o roteiro da etapa 1."
+echo -e "${V}✅ Terreno pronto.${F} Continue o roteiro da etapa 2."

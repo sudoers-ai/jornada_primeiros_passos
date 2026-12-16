@@ -1,11 +1,11 @@
 # 3 · Comandos com campos
 
-> ⬅️ [Etapa 2](../02_git/README.md) · [README principal](../../README.md) · Etapa 3 de 4
+> ⬅️ [Etapa 3](../03_git/README.md) · [README principal](../../README.md) · Etapa 4 de 5
 
 ## Por que esta etapa
 
 Muitos comandos pedem uma informação: qual etapa conferir, qual chamado abrir, qual arquivo
-rodar. No terminal, ela vai depois do comando, como `e=3`. Na Jornada, vira uma caixa para
+rodar. No terminal, ela vai depois do comando, como `e=4`. Na Jornada, vira uma caixa para
 preencher ao lado do botão.
 
 ## Passo a passo
@@ -27,9 +27,9 @@ na mão faz o `make conferir` perceber.
 ## Antes de seguir
 
 ```bash
-make conferir e=3
+make conferir e=4
 ```
 
 ---
 
-# ➡️ Continue em [trilha/04_seu_repositorio/README.md](../04_seu_repositorio/README.md)
+# ➡️ Continue em [trilha/05_seu_repositorio/README.md](../05_seu_repositorio/README.md)

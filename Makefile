@@ -18,7 +18,7 @@ ajuda:       ## mostra esta ajuda
 	@echo ""
 
 # ------------------------------------------------------------------ trilha
-verificar:   ## confere git, make e bash (etapa 1)
+verificar:   ## confere git, make e bash (etapa 2)
 	@bash scripts/verificar.sh
 
 status:      ## onde eu parei? as etapas e os chamados
@@ -32,7 +32,7 @@ saudacao:    ## grava a sua saudacao em saida/saudacao.txt (make saudacao nome=A
 
 limpar:      ## APAGA o seu trabalho (saida/, meu/ e chamados/) para recomecar do zero
 	@bash scripts/cenario.sh abrir 0 >/dev/null; rm -rf saida meu chamados .cenarios
-	@echo "  Pronto: a pasta voltou a ser so a do curso. Recomece pela etapa 1."
+	@echo "  Pronto: a pasta voltou a ser so a do curso. Recomece pela etapa 2."
 
 # ---------------------------------------------------------- chamados do dia a dia
 cenario:     ## abre um chamado do dia a dia (make cenario c=j1); c=0 desfaz os abertos

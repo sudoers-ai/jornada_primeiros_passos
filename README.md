@@ -6,6 +6,7 @@
 
 ## 🎯 O que você vai aprender
 
+* Instalar a **Jornada** na sua máquina, com os seus próprios comandos.
 * Usar a **Jornada**: o roteiro, o terminal, os comandos e a tela **Meu trabalho**.
 * O **Git** do dia a dia: `clone`, `status`, `diff`, `add`, `commit`, `push`, `restore`, `log`, ramos e `merge`.
 * Por que todo comando é um `make`, e como passar um **campo** para ele.
@@ -13,48 +14,53 @@
 
 ## ✅ Pré-requisitos
 
-Só três coisas. Nada de Docker nesta disciplina.
+Só quatro coisas. Nada de Docker nesta disciplina.
 
 | O quê | Para quê | Como conferir |
 |---|---|---|
 | `git` | baixar e atualizar o repositório | `git --version` |
 | `make` | rodar os comandos | `make --version` |
 | `bash` | o terminal | já vem no Linux, no Mac e no WSL |
+| `python3` (3.8 ou mais novo) | a Jornada, a tela onde você estuda | `python3 --version` |
 
 ### 🪟 Estou no Windows
 
 Use o **Ubuntu do WSL2**, e não o PowerShell. Se ainda não tem: abra o PowerShell como
 administrador, rode `wsl --install`, reinicie e abra o **Ubuntu** pelo menu Iniciar. Dentro
-dele: `sudo apt update && sudo apt install -y git make`. Clone o repositório na sua pasta do
+dele: `sudo apt update && sudo apt install -y git make python3`. Clone o repositório na sua pasta do
 Ubuntu (`~`), e não em `/mnt/c`: lá tudo fica lento.
 
 ### 🐧 Estou no Linux ou no Mac
 
-Linux: `sudo apt install -y git make`. Mac: `xcode-select --install` instala os dois.
+Linux: `sudo apt install -y git make python3`. Mac: `xcode-select --install` instala os três.
 
 ## ▶️ Começando em 5 minutos
 
-**1. Baixe o repositório.** Pela Jornada, clique em **Instalar** na disciplina. No terminal:
+**1. Instale a Jornada na sua máquina,** com os seus próprios comandos: é a
+[etapa 1](./trilha/01_sua_maquina/README.md). O site da Jornada só mostra; o laboratório roda na sua máquina.
+
+**2. Baixe este repositório.** Na sua Jornada, clique em **Instalar** na disciplina. No terminal:
 
 ```bash
 git clone https://github.com/sudoers-ai/jornada_primeiros_passos.git
 cd jornada_primeiros_passos
 ```
 
-**2. Veja os comandos:** `make ajuda`. Saída esperada: a lista, começando por `make ajuda`.
+**3. Veja os comandos:** `make ajuda`. Saída esperada: a lista, começando por `make ajuda`.
 
 > **Se deu errado:** "make: command not found" quer dizer que falta o `make` (veja os pré-requisitos).
 
-**3. Siga a trilha**, uma etapa por vez.
+**4. Siga a trilha**, uma etapa por vez.
 
 ## 🗺️ A trilha
 
 | Etapa | O que você faz | Conferir |
 |---|---|---|
-| [1 · A Jornada e o terminal](./trilha/01_a_jornada/README.md) | roda o primeiro comando e confere o terreno | `make conferir e=1` |
-| [2 · Git: o repositório é do curso, o trabalho é seu](./trilha/02_git/README.md) | `status`, `log` e a pasta `meu/` | `make conferir e=2` |
-| [3 · Comandos com campos](./trilha/03_comandos/README.md) | um comando que pede o seu nome | `make conferir e=3` |
-| [4 · O seu repositório: status, diff, commit e push](./trilha/04_seu_repositorio/README.md) | cria um repositório, faz commits e envia com push | `make conferir e=4` |
+| [1 · Instale a Jornada na sua máquina](./trilha/01_sua_maquina/README.md) | `git clone`, `install.sh` e o comando `jornada` | `make conferir e=1` |
+| [2 · A Jornada e o terminal](./trilha/02_a_jornada/README.md) | roda o primeiro comando e confere o terreno | `make conferir e=2` |
+| [3 · Git: o repositório é do curso, o trabalho é seu](./trilha/03_git/README.md) | `status`, `log` e a pasta `meu/` | `make conferir e=3` |
+| [4 · Comandos com campos](./trilha/04_comandos/README.md) | um comando que pede o seu nome | `make conferir e=4` |
+| [5 · O seu repositório: status, diff, commit e push](./trilha/05_seu_repositorio/README.md) | cria um repositório, faz commits e envia com push | `make conferir e=5` |
 
 ## 🧭 Onde eu parei? Fiz certo?
 
@@ -108,4 +114,4 @@ Para quem mantém o repositório: [como os chamados são feitos](./cenarios/READ
 
 ---
 
-# ➡️ Comece em [trilha/01_a_jornada/README.md](./trilha/01_a_jornada/README.md)
+# ➡️ Comece em [trilha/01_sua_maquina/README.md](./trilha/01_sua_maquina/README.md)

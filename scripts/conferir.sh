@@ -5,21 +5,43 @@ e="${1:-}"; FALHAS=""
 passou() { echo -e "  ${V}✅${F} $*"; }
 falhou() { echo -e "  ${R}❌${F} $*"; [ -n "$FALHAS" ] || FALHAS="$*"; }
 case "$e" in
-  1) titulo="A Jornada e o terminal"; seguinte="trilha/02_git/README.md"
+  1) titulo="Instale a Jornada na sua máquina"; seguinte="trilha/02_a_jornada/README.md"
+     bin=$(command -v jornada 2>/dev/null || true)
+     [ -n "$bin" ] || [ ! -x "$HOME/.local/bin/jornada" ] || bin="$HOME/.local/bin/jornada"
+     if [ -z "$bin" ]; then
+       falhou "não achei o comando jornada: instale com bash ~/.local/share/jornada/install.sh (passo 3)"
+     elif versao=$("$bin" --versao 2>/dev/null) && [ -n "$versao" ]; then
+       passou "o comando jornada responde: $versao"
+     else
+       falhou "o comando jornada existe, mas não respondeu: rode bash ~/.local/share/jornada/install.sh de novo"
+     fi
+     # a pasta da Jornada: a que o comando jornada usa (ou a padrao do install.sh)
+     app="${JORNADA_APP:-$HOME/.local/share/jornada}"
+     if [ -n "$bin" ] && [ ! -d "$app/.git" ]; then
+       outra=$(grep -o '"/[^"]*"' "$bin" 2>/dev/null | head -1 | tr -d '"'); outra="${outra%/abrir.py}"
+       [ -z "$outra" ] || app="$outra"
+     fi
+     case "$(git -C "$app" remote get-url origin 2>/dev/null)" in
+       *jornada_app*) passou "a Jornada veio de um git clone do jornada_app" ;;
+       *) falhou "não achei a Jornada baixada com git clone em $app: veja o passo 2" ;;
+     esac
+     if [ -d "${JORNADA_CONFIG:-$HOME/.jornada}" ]; then passou "a Jornada já abriu na sua máquina"
+     else falhou "a Jornada ainda não abriu na sua máquina: rode jornada (passo 4)"; fi ;;
+  2) titulo="A Jornada e o terminal"; seguinte="trilha/03_git/README.md"
      [ -f saida/verificar.ok ] && passou "make verificar rodou até o fim" || falhou "falta rodar make verificar (ele grava saida/verificar.ok)" ;;
-  2) titulo="Git: o repositório é do curso, o trabalho é seu"; seguinte="trilha/03_comandos/README.md"
+  3) titulo="Git: o repositório é do curso, o trabalho é seu"; seguinte="trilha/04_comandos/README.md"
      if [ -s meu/apresentacao.md ]; then passou "meu/apresentacao.md existe"; else falhou "falta o arquivo meu/apresentacao.md, com a sua apresentação"; fi
      if [ -s meu/apresentacao.md ] && git check-ignore -q meu/apresentacao.md; then passou "o git ignora a pasta meu/ (o que é seu fica fora do curso)"; fi
      mudados=$(git status --porcelain --untracked-files=no | wc -l | tr -d ' ')
      [ "$mudados" = 0 ] && passou "nenhum arquivo do curso modificado" \
        || falhou "$mudados arquivo(s) do curso modificado(s): veja com git status e devolva com git restore <arquivo>" ;;
-  3) titulo="Comandos com campos"; seguinte="trilha/04_seu_repositorio/README.md"
+  4) titulo="Comandos com campos"; seguinte="trilha/05_seu_repositorio/README.md"
      nome=$(nome_da_saudacao); r=$?
      if [ $r = 1 ]; then falhou "falta o arquivo saida/saudacao.txt: rode make saudacao nome=SeuNome"
      elif [ $r = 2 ]; then falhou "saida/saudacao.txt foi editado na mão: gere de novo com make saudacao nome=SeuNome"
      elif [ -z "$nome" ] || [ "$nome" = "Fulano de Tal" ]; then falhou "a saudação está sem o seu nome: rode make saudacao nome=SeuNome"
      else passou "saida/saudacao.txt saiu do make saudacao, com o nome $nome"; fi ;;
-  4) titulo="O seu repositório: status, diff, commit e push"; seguinte="o README principal: os chamados do dia a dia"
+  5) titulo="O seu repositório: status, diff, commit e push"; seguinte="o README principal: os chamados do dia a dia"
      r=meu/meu-repo
      if [ ! -d "$r/.git" ]; then
        falhou "falta criar o repositório: mkdir -p meu/meu-repo, cd meu/meu-repo e git init -b main"
@@ -46,7 +68,7 @@ case "$e" in
          else falhou "o remoto está atrás dos seus commits: rode git push de novo"; fi
        fi
      fi ;;
-  *) echo "uso: make conferir e=N   (N é a etapa, de 1 a 4)   ou   make conferir c=j1   (um chamado)"; exit 2 ;;
+  *) echo "uso: make conferir e=N   (N é a etapa, de 1 a 5)   ou   make conferir c=j1   (um chamado)"; exit 2 ;;
 esac
 echo
 if [ -n "$FALHAS" ]; then echo -e "${R}❌ Etapa $e ainda não: $FALHAS${F}"; exit 1; fi

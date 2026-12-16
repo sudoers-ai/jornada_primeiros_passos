@@ -1,6 +1,6 @@
 # 4 · O seu repositório: status, diff, commit e push
 
-> ⬅️ [Etapa 3](../03_comandos/README.md) · [README principal](../../README.md) · Etapa 4 de 4
+> ⬅️ [Etapa 4](../04_comandos/README.md) · [README principal](../../README.md) · Etapa 5 de 5
 
 ## Por que esta etapa
 
@@ -133,7 +133,7 @@ Personal access tokens) ou o GitHub CLI (`gh auth login`). O `make conferir` olh
 ## Antes de seguir
 
 ```bash
-make conferir e=4
+make conferir e=5
 make status
 ```
 

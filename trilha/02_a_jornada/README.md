@@ -1,6 +1,6 @@
 # 1 · A Jornada e o terminal
 
-> ⬅️ [README principal](../../README.md) · Etapa 1 de 4
+> ⬅️ [Etapa 1](../01_sua_maquina/README.md) · [README principal](../../README.md) · Etapa 2 de 5
 
 ## Por que esta etapa
 
@@ -36,12 +36,12 @@ Saída esperada: ✅ para git, make e bash, e no fim **Terreno pronto**.
 ## Antes de seguir
 
 ```bash
-make conferir e=1
+make conferir e=2
 ```
 
-Saída esperada: **✅ Etapa 1 conferida**. Na Jornada, o **Conferir** da tela **Meu trabalho** roda
+Saída esperada: **✅ Etapa 2 conferida**. Na Jornada, o **Conferir** da tela **Meu trabalho** roda
 este mesmo comando.
 
 ---
 
-# ➡️ Continue em [trilha/02_git/README.md](../02_git/README.md)
+# ➡️ Continue em [trilha/03_git/README.md](../03_git/README.md)
