@@ -1,6 +1,6 @@
 # 2 · Git: o repositório é do curso, o trabalho é seu
 
-> ⬅️ [Etapa 1](../01_a_jornada/README.md) · [README principal](../../README.md) · Etapa 2 de 4
+> ⬅️ [Etapa 2](../02_a_jornada/README.md) · [README principal](../../README.md) · Etapa 3 de 5
 
 ## Por que esta etapa
 
@@ -42,9 +42,9 @@ Troque os `...` pelo que quiser (ou edite o arquivo depois). Rode `git status` d
 ## Antes de seguir
 
 ```bash
-make conferir e=2
+make conferir e=3
 ```
 
 ---
 
-# ➡️ Continue em [trilha/03_comandos/README.md](../03_comandos/README.md)
+# ➡️ Continue em [trilha/04_comandos/README.md](../04_comandos/README.md)

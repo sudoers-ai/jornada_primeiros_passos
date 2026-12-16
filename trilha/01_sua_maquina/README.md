@@ -1,0 +1,81 @@
+# 1 · Instale a Jornada na sua máquina
+
+> ⬅️ [README principal](../../README.md) · Etapa 1 de 5
+
+## Por que esta etapa
+
+O site da Jornada é a vitrine: lá você vê as jornadas, a Liga e o passo a passo de cada
+disciplina, mas não roda nada. O laboratório de verdade, com os terminais, os containers e o
+`make conferir`, roda na **sua máquina**. Nesta etapa você instala a Jornada com os seus
+próprios comandos. É a primeira descida pela toca do coelho.
+
+## Do que você precisa
+
+`git` e `python3` (3.8 ou mais novo). As próximas disciplinas também usam `make` e Docker:
+a Jornada confere e diz o que falta.
+
+| Sistema | Como instalar |
+|---|---|
+| 🐧 Linux (Ubuntu) | `sudo apt update && sudo apt install -y git python3 make` |
+| 🍎 Mac | `xcode-select --install` (traz `git`, `python3` e `make`) |
+| 🪟 Windows | o **Ubuntu do WSL2**: no PowerShell como administrador, `wsl --install`, reinicie e abra o **Ubuntu** pelo menu Iniciar. Dentro dele, o comando do Linux. |
+
+## Passo a passo
+
+**1. Abra um terminal.** No Linux e no Mac, o Terminal. No Windows, o **Ubuntu** (e não o PowerShell).
+
+**2. Baixe a Jornada com o git:**
+
+```bash
+git clone https://github.com/sudoers-ai/jornada_app.git ~/.local/share/jornada
+```
+
+Saída esperada: `Cloning into '…/.local/share/jornada'...` e nenhum erro.
+
+> **Se deu errado:** "git: command not found" quer dizer que falta o `git` (veja a tabela acima).
+> "already exists and is not an empty directory" quer dizer que a Jornada já foi baixada: siga para o passo 3.
+
+**3. Instale:**
+
+```bash
+bash ~/.local/share/jornada/install.sh
+```
+
+Saída esperada: **Jornada instalada.** e a linha que diz como abrir. O script não usa `sudo`
+e pode rodar de novo quantas vezes precisar: rodar de novo atualiza a Jornada.
+
+> **Se deu errado:** "falta instalar git" ou "falta instalar python3" diz o que instalar.
+
+**4. Abra a Jornada:**
+
+```bash
+jornada
+```
+
+O navegador abre sozinho. Se não abrir, copie o endereço que aparece no terminal, inteiro.
+Deixe esse terminal aberto enquanto estuda: `Ctrl+C` encerra a Jornada.
+
+> **Se deu errado:** "jornada: command not found" quer dizer que o terminal ainda não conhece o
+> comando. Feche e abra o terminal, ou rode `~/.local/bin/jornada`.
+
+**5. Instale esta disciplina pela sua Jornada.** Na tela inicial, na aba **Fundamentos**, clique
+em **Instalar** em **Primeiros passos na Jornada** e depois em **Abrir**. Daqui em diante, você
+segue este mesmo roteiro dentro da sua Jornada, com o terminal ao lado.
+
+## Antes de seguir
+
+No terminal da disciplina, dentro da sua Jornada:
+
+```bash
+make conferir e=1
+```
+
+Saída esperada: **✅ Etapa 1 conferida**: o comando `jornada` responde, a Jornada veio do
+`git clone` e já abriu na sua máquina. Na Jornada, o **Conferir** da tela **Meu trabalho** roda
+este mesmo comando.
+
+> 🛡️ Quem é da Liga Sudoers ganha a insígnia **Base própria** quando esta etapa é conferida.
+
+---
+
+# ➡️ Continue em [trilha/02_a_jornada/README.md](../02_a_jornada/README.md)
