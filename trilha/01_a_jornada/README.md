@@ -1,6 +1,6 @@
 # 1 · A Jornada e o terminal
 
-> ⬅️ [README principal](../../README.md) · Etapa 1 de 3
+> ⬅️ [README principal](../../README.md) · Etapa 1 de 4
 
 ## Por que esta etapa
 
