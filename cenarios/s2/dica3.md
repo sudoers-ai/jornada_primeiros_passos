@@ -1,6 +1,7 @@
-**Dica 3: como resolver.** Dentro de `chamados/s2_calc`:
+**Dica 3: como resolver.** No terminal da disciplina:
 
 ```bash
+cd chamados/s2_calc
 git bisect start main $(git rev-list --max-parents=0 main)
 git bisect run ./teste.sh
 git bisect reset
