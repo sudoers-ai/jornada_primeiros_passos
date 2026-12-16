@@ -1,0 +1,110 @@
+# 🧭 Liga Sudoers — Primeiros passos na Jornada
+
+> A Liga Sudoers recebe você no time de dados. Antes das disciplinas de verdade, um treino
+> curto, **sem Docker**: usar a Jornada, o terminal, o `make` e o mínimo de Git que todas
+> as outras disciplinas pressupõem.
+
+## 🎯 O que você vai aprender
+
+* Usar a **Jornada**: o roteiro, o terminal, os comandos e a tela **Meu trabalho**.
+* O mínimo de **Git** para o dia a dia: `clone`, `status`, `restore`, `log`, ramos, `merge`.
+* Por que todo comando é um `make`, e como passar um **campo** para ele.
+* Como funciona um **chamado**: o pedido, as dicas e o `make conferir`.
+
+## ✅ Pré-requisitos
+
+Só três coisas. Nada de Docker nesta disciplina.
+
+| O quê | Para quê | Como conferir |
+|---|---|---|
+| `git` | baixar e atualizar o repositório | `git --version` |
+| `make` | rodar os comandos | `make --version` |
+| `bash` | o terminal | já vem no Linux, no Mac e no WSL |
+
+### 🪟 Estou no Windows
+
+Use o **Ubuntu do WSL2**, e não o PowerShell. Se ainda não tem: abra o PowerShell como
+administrador, rode `wsl --install`, reinicie e abra o **Ubuntu** pelo menu Iniciar. Dentro
+dele: `sudo apt update && sudo apt install -y git make`. Clone o repositório na sua pasta do
+Ubuntu (`~`), e não em `/mnt/c`: lá tudo fica lento.
+
+### 🐧 Estou no Linux ou no Mac
+
+Linux: `sudo apt install -y git make`. Mac: `xcode-select --install` instala os dois.
+
+## ▶️ Começando em 5 minutos
+
+**1. Baixe o repositório.** Pela Jornada, clique em **Instalar** na disciplina. No terminal:
+
+```bash
+git clone https://github.com/sudoers-ai/jornada_primeiros_passos.git
+cd jornada_primeiros_passos
+```
+
+**2. Veja os comandos:** `make ajuda`. Saída esperada: a lista, começando por `make ajuda`.
+
+> **Se deu errado:** "make: command not found" quer dizer que falta o `make` (veja os pré-requisitos).
+
+**3. Siga a trilha**, uma etapa por vez.
+
+## 🗺️ A trilha
+
+| Etapa | O que você faz | Conferir |
+|---|---|---|
+| [1 · A Jornada e o terminal](./trilha/01_a_jornada/README.md) | roda o primeiro comando e confere o terreno | `make conferir e=1` |
+| [2 · Git: o repositório é do curso, o trabalho é seu](./trilha/02_git/README.md) | `status`, `log` e a pasta `meu/` | `make conferir e=2` |
+| [3 · Comandos com campos](./trilha/03_comandos/README.md) | um comando que pede o seu nome | `make conferir e=3` |
+
+## 🧭 Onde eu parei? Fiz certo?
+
+* `make status`: as etapas feitas, os chamados e o próximo passo.
+* `make conferir e=N`: confere a etapa N, item por item. A última linha diz o que falta.
+
+## 🚨 Chamados do dia a dia
+
+Depois da trilha, os chamados: alguém da Liga pede algo, e o problema aparece **na sua pasta**.
+São 9, em três níveis, e juntos são um minicurso de Git:
+
+| | Chamado | O que você treina |
+|---|---|---|
+| 🟢 `j1` | O arquivo de boas-vindas sumiu | `git status` e `git restore` |
+| 🟢 `j2` | A saudação está com o nome errado | um comando com campo |
+| 🟢 `j3` | Tem um arquivo seu no lugar errado | o `.gitignore` e a pasta `meu/` |
+| 🟡 `p1` | Quem mudou o horário da reunião? | `git log -p` e `git log -S` |
+| 🟡 `p2` | Uma mudança quebrou o site | `git revert` (e por que não `reset`) |
+| 🟡 `p3` | Corrija num ramo, não na principal | `git switch -c` e `git commit` |
+| 🔴 `s1` | Dois ramos mexeram na mesma linha | `git merge` com conflito |
+| 🔴 `s2` | Desde quando o teste falha? | `git bisect` |
+| 🔴 `s3` | O .gitignore não funciona | `git rm --cached` |
+
+| Comando | O que faz |
+|---|---|
+| `make cenarios` | lista os chamados: abertos, resolvidos e as dicas vistas |
+| `make cenario c=j1` | abre o chamado `j1`: cria o problema e mostra o pedido |
+| `make dica c=j1` | a próxima dica (são 3: onde olhar, o que fazer, como resolver) |
+| `make conferir c=j1` | resolveu? |
+| `make cenario c=0` | desfaz os chamados abertos (os seus arquivos ficam) |
+
+Do `p1` em diante, cada chamado cria um repositório pequeno em `chamados/`, só dele: você
+treina à vontade sem mexer no repositório do curso.
+
+> Quem é da Liga Sudoers (Os escolhidos) abre os chamados pela **Jornada**, na tela
+> **Meu trabalho**. Lá o chamado tem relógio, cada dica mostra o preço antes de abrir e
+> cada chamado resolvido vale 🪙 moedas da Liga.
+
+Para quem mantém o repositório: [como os chamados são feitos](./cenarios/README.md).
+
+## 🧰 Comandos do dia a dia
+
+| Comando | O que faz |
+|---|---|
+| `make ajuda` | lista todos os comandos |
+| `make verificar` | confere git, make e bash |
+| `make status` | onde eu parei? |
+| `make conferir e=N` | fiz certo? |
+| `make saudacao nome=Ana` | grava a sua saudação |
+| `make limpar` | **apaga** o seu trabalho, para recomeçar do zero |
+
+---
+
+# ➡️ Comece em [trilha/01_a_jornada/README.md](./trilha/01_a_jornada/README.md)

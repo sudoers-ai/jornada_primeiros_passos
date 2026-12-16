@@ -1,0 +1,47 @@
+# 1 · A Jornada e o terminal
+
+> ⬅️ [README principal](../../README.md) · Etapa 1 de 3
+
+## Por que esta etapa
+
+Todas as disciplinas funcionam igual: você lê o roteiro, roda comandos no terminal e
+confere. A Jornada põe as três coisas lado a lado. Aqui você roda o primeiro comando e
+confere se a máquina tem o que precisa.
+
+## Passo a passo
+
+**1. Abra um terminal.** Na Jornada, use o terminal da disciplina (ou o botão **no terminal**
+ao lado de um comando do roteiro). Fora dela, abra o terminal na pasta do repositório.
+
+**2. Liste os comandos:**
+
+<!-- rodar: terminal -->
+```bash
+make ajuda
+```
+
+Saída esperada: a lista de comandos, cada um com uma frase. Na Jornada, os mesmos aparecem
+como botões na aba **Comandos**: é o mesmo `Makefile`.
+
+**3. Confira o terreno:**
+
+```bash
+make verificar
+```
+
+Saída esperada: ✅ para git, make e bash, e no fim **Terreno pronto**.
+
+> **Se deu errado:** um ❌ diz o que falta. Instale (veja os pré-requisitos no README) e rode de novo.
+
+## Antes de seguir
+
+```bash
+make conferir e=1
+```
+
+Saída esperada: **✅ Etapa 1 conferida**. Na Jornada, o **Conferir** da tela **Meu trabalho** roda
+este mesmo comando.
+
+---
+
+# ➡️ Continue em [trilha/02_git/README.md](../02_git/README.md)
