@@ -95,6 +95,12 @@ abrir() {
   echo
   md "cenarios/$c/chamado.md"
   echo
+  pastas=$(ls -d chamados/"$c"_* chamados/"$c".* 2>/dev/null | grep -v '\.anterior\.' || true)
+  if [ -n "$pastas" ]; then
+    echo -e "  ${N}📂 Onde fica:${F} ${C}(os caminhos do chamado são a partir de $(pwd))${F}"
+    for x in $pastas; do echo "     $(pwd)/$x"; done
+    echo
+  fi
   echo -e "  ${N}✅ Conferir:${F} make conferir c=$c      ${N}💡 Travou?${F} make dica c=$c"
   echo
   echo -e "${V}✅ Chamado $c aberto.${F}"
