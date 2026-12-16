@@ -1,6 +1,6 @@
 # 3 · Comandos com campos
 
-> ⬅️ [Etapa 2](../02_git/README.md) · [README principal](../../README.md) · Etapa 3 de 3
+> ⬅️ [Etapa 2](../02_git/README.md) · [README principal](../../README.md) · Etapa 3 de 4
 
 ## Por que esta etapa
 
@@ -28,11 +28,8 @@ na mão faz o `make conferir` perceber.
 
 ```bash
 make conferir e=3
-make status
 ```
-
-O `make status` deve terminar com **🏁 Trilha concluída**.
 
 ---
 
-# ➡️ Agora, os chamados: volte ao [README principal](../../README.md#-chamados-do-dia-a-dia) e abra o `j1`
+# ➡️ Continue em [trilha/04_seu_repositorio/README.md](../04_seu_repositorio/README.md)

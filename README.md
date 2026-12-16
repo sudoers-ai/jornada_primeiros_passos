@@ -7,7 +7,7 @@
 ## 🎯 O que você vai aprender
 
 * Usar a **Jornada**: o roteiro, o terminal, os comandos e a tela **Meu trabalho**.
-* O mínimo de **Git** para o dia a dia: `clone`, `status`, `restore`, `log`, ramos, `merge`.
+* O **Git** do dia a dia: `clone`, `status`, `diff`, `add`, `commit`, `push`, `restore`, `log`, ramos e `merge`.
 * Por que todo comando é um `make`, e como passar um **campo** para ele.
 * Como funciona um **chamado**: o pedido, as dicas e o `make conferir`.
 
@@ -54,6 +54,7 @@ cd jornada_primeiros_passos
 | [1 · A Jornada e o terminal](./trilha/01_a_jornada/README.md) | roda o primeiro comando e confere o terreno | `make conferir e=1` |
 | [2 · Git: o repositório é do curso, o trabalho é seu](./trilha/02_git/README.md) | `status`, `log` e a pasta `meu/` | `make conferir e=2` |
 | [3 · Comandos com campos](./trilha/03_comandos/README.md) | um comando que pede o seu nome | `make conferir e=3` |
+| [4 · O seu repositório: status, diff, commit e push](./trilha/04_seu_repositorio/README.md) | cria um repositório, faz commits e envia com push | `make conferir e=4` |
 
 ## 🧭 Onde eu parei? Fiz certo?
 

@@ -1,6 +1,6 @@
 # 2 · Git: o repositório é do curso, o trabalho é seu
 
-> ⬅️ [Etapa 1](../01_a_jornada/README.md) · [README principal](../../README.md) · Etapa 2 de 3
+> ⬅️ [Etapa 1](../01_a_jornada/README.md) · [README principal](../../README.md) · Etapa 2 de 4
 
 ## Por que esta etapa
 
