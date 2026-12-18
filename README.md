@@ -117,6 +117,39 @@ Para quem mantém o repositório: [como os chamados são feitos](./cenarios/READ
 | `make saudacao nome=Ana` | grava a sua saudação |
 | `make limpar` | **apaga** o seu trabalho, para recomeçar do zero |
 
+<!-- videos:inicio apoio -->
+## 📚 Material de apoio
+
+Cortes rápidos sobre como o computador guarda o dado, do bit ao zettabyte.
+
+**Bits, bytes e escala do dado**
+
+- [Entenda como funciona o sistema numérico binário para computadores](https://www.youtube.com/shorts/HOSOjOKmuDo)
+- [Sistema Hexadecimal  Entenda como funciona e suas aplicações](https://www.youtube.com/shorts/1warxpRVLe8)
+- [Como o sistema operacional agrupa os bytes em blocos   Dados e Estruturas de Dados](https://www.youtube.com/shorts/t5ynF5pY3To)
+- [Do KB ao Zettabyte: a Escala do Armazenamento de Dados Explicada](https://www.youtube.com/shorts/SkqrVaauJ2I)
+- [O aumento exponencial dos Zettabytes  O que isso significa para o futuro](https://www.youtube.com/shorts/KCPpmbrZh3Q)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+Aulas mais longas, para quem quer ir além da trilha.
+
+**O ambiente das próximas disciplinas**
+
+- [Aula 03 -  Rodando Docker](https://www.youtube.com/watch?v=JjW6LEd0ExM)
+- [Aula 03 -  Iniciando New game](https://www.youtube.com/watch?v=3qxYuwKE2FQ)
+
+**Terminal e Linux**
+
+- [Linux (2.14) - Comandos para o dia a dia](https://www.youtube.com/watch?v=dazW1_hesoU)
+
+**Git no dia a dia**
+
+- [Aula 02  - Usando o repositório Git](https://www.youtube.com/watch?v=wpVAiUiqTFQ)
+<!-- videos:fim aprofundar -->
+
 ---
 
 # ➡️ Comece em [trilha/01_sua_maquina/README.md](./trilha/01_sua_maquina/README.md)
