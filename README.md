@@ -134,7 +134,7 @@ Cortes rápidos sobre como o computador guarda o dado, do bit ao zettabyte.
 <!-- videos:inicio aprofundar -->
 ## Para aprofundar
 
-Aulas mais longas, para quem quer ir além da trilha.
+Aulas e artigos mais longos, para quem quer ir além da trilha.
 
 **O ambiente das próximas disciplinas**
 
@@ -148,6 +148,11 @@ Aulas mais longas, para quem quer ir além da trilha.
 **Git no dia a dia**
 
 - [Aula 02  - Usando o repositório Git](https://www.youtube.com/watch?v=wpVAiUiqTFQ)
+
+**O dado e o momento atual**
+
+- [Dados e o momento atual](https://medium.com/@aquino.vale/dados-e-o-momento-atual-bd043bff50b0) — artigo
+- [Capítulo 3: O Grão, o Dado e a Máquina — A Nova Cadeia Produtiva Digital](https://medium.com/@aquino.vale/cap%C3%ADtulo-3-o-gr%C3%A3o-o-dado-e-a-m%C3%A1quina-a-nova-cadeia-produtiva-digital-8bac3aab6705) — artigo
 <!-- videos:fim aprofundar -->
 
 ---
