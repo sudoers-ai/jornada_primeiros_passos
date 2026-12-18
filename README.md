@@ -153,6 +153,12 @@ Aulas e artigos mais longos, para quem quer ir além da trilha.
 
 - [Dados e o momento atual](https://medium.com/@aquino.vale/dados-e-o-momento-atual-bd043bff50b0) — artigo
 - [Capítulo 3: O Grão, o Dado e a Máquina — A Nova Cadeia Produtiva Digital](https://medium.com/@aquino.vale/cap%C3%ADtulo-3-o-gr%C3%A3o-o-dado-e-a-m%C3%A1quina-a-nova-cadeia-produtiva-digital-8bac3aab6705) — artigo
+- [Engenharia de Dados e sua importância nos dias atuais](https://medium.com/@aquino.vale/engenharia-de-dados-e-sua-import%C3%A2ncia-nos-dias-atuais-8a614d8c9302) — artigo
+
+**A história da informação**
+
+- [A Energia da Informação: Da Caverna à Inteligência Artificial](https://medium.com/@aquino.vale/a-energia-da-informa%C3%A7%C3%A3o-da-caverna-%C3%A0-intelig%C3%AAncia-artificial-f2936de1a975) — artigo
+- [Capítulo 1: A Energia da Informação e o Alvorecer da Linguagem](https://medium.com/@aquino.vale/cap%C3%ADtulo-1-a-energia-da-informa%C3%A7%C3%A3o-e-o-alvorecer-da-linguagem-7da25ad2c771) — artigo
 <!-- videos:fim aprofundar -->
 
 ---
