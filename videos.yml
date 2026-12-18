@@ -46,3 +46,7 @@ artigos_aprofundar:
   A história da informação:
     - f2936de1a975
     - 7da25ad2c771
+
+# Desafio Bilingue: artigos em ingles (so ids), no fim de "Para aprofundar".
+desafio_bilingue:
+  - 275762ed39c
