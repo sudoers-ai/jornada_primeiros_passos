@@ -1,4 +1,4 @@
-# 4 · O seu repositório: status, diff, commit e push
+# 5 · O seu repositório: status, diff, commit e push
 
 > ⬅️ [Etapa 4](../04_comandos/README.md) · [README principal](../../README.md) · Etapa 5 de 5
 
