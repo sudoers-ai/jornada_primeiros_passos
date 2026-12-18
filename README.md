@@ -102,7 +102,7 @@ treina à vontade sem mexer no repositório do curso.
 
 > Quem é da Liga Sudoers (Os escolhidos) abre os chamados pela **Jornada**, na tela
 > **Meu trabalho**. Lá o chamado tem relógio, cada dica mostra o custo antes de abrir e
-> cada chamado resolvido conta pontos na Liga.
+> cada chamado resolvido vale tokens de conhecimento da Liga.
 
 Para quem mantém o repositório: [como os chamados são feitos](./cenarios/README.md).
 
