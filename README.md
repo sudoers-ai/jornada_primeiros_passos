@@ -67,6 +67,11 @@ cd jornada_primeiros_passos
 * `make status`: as etapas feitas, os chamados e o próximo passo.
 * `make conferir e=N`: confere a etapa N, item por item. A última linha diz o que falta.
 
+> **Opcional — conferir na imagem da Liga.** As outras disciplinas rodam numa imagem
+> pronta da Liga. Esta roda direto na sua máquina, porque o **Git** é a lição. Mesmo
+> assim, se você tiver o Docker, `make conferir-liga` roda a conferência dos chamados
+> dentro da imagem `liga-linux` da Liga, sem mexer na sua máquina.
+
 ## 🚨 Chamados do dia a dia
 
 Depois da trilha, os chamados: alguém da Liga pede algo, e o problema aparece **na sua pasta**.
@@ -96,8 +101,8 @@ Do `p1` em diante, cada chamado cria um repositório pequeno em `chamados/`, só
 treina à vontade sem mexer no repositório do curso.
 
 > Quem é da Liga Sudoers (Os escolhidos) abre os chamados pela **Jornada**, na tela
-> **Meu trabalho**. Lá o chamado tem relógio, cada dica mostra o preço antes de abrir e
-> cada chamado resolvido vale 🪙 moedas da Liga.
+> **Meu trabalho**. Lá o chamado tem relógio, cada dica mostra o custo antes de abrir e
+> cada chamado resolvido vale tokens de conhecimento da Liga.
 
 Para quem mantém o repositório: [como os chamados são feitos](./cenarios/README.md).
 
@@ -111,6 +116,54 @@ Para quem mantém o repositório: [como os chamados são feitos](./cenarios/READ
 | `make conferir e=N` | fiz certo? |
 | `make saudacao nome=Ana` | grava a sua saudação |
 | `make limpar` | **apaga** o seu trabalho, para recomeçar do zero |
+
+<!-- videos:inicio apoio -->
+## 📚 Material de apoio
+
+Cortes rápidos sobre como o computador guarda o dado, do bit ao zettabyte.
+
+**Bits, bytes e escala do dado**
+
+- [Entenda como funciona o sistema numérico binário para computadores](https://www.youtube.com/shorts/HOSOjOKmuDo)
+- [Sistema Hexadecimal  Entenda como funciona e suas aplicações](https://www.youtube.com/shorts/1warxpRVLe8)
+- [Como o sistema operacional agrupa os bytes em blocos   Dados e Estruturas de Dados](https://www.youtube.com/shorts/t5ynF5pY3To)
+- [Do KB ao Zettabyte: a Escala do Armazenamento de Dados Explicada](https://www.youtube.com/shorts/SkqrVaauJ2I)
+- [O aumento exponencial dos Zettabytes  O que isso significa para o futuro](https://www.youtube.com/shorts/KCPpmbrZh3Q)
+<!-- videos:fim apoio -->
+
+<!-- videos:inicio aprofundar -->
+## Para aprofundar
+
+Aulas e artigos mais longos, para quem quer ir além da trilha.
+
+**O ambiente das próximas disciplinas**
+
+- [Aula 03 -  Rodando Docker](https://www.youtube.com/watch?v=JjW6LEd0ExM)
+- [Aula 03 -  Iniciando New game](https://www.youtube.com/watch?v=3qxYuwKE2FQ)
+
+**Terminal e Linux**
+
+- [Linux (2.14) - Comandos para o dia a dia](https://www.youtube.com/watch?v=dazW1_hesoU)
+
+**Git no dia a dia**
+
+- [Aula 02  - Usando o repositório Git](https://www.youtube.com/watch?v=wpVAiUiqTFQ)
+
+**O dado e o momento atual**
+
+- [Dados e o momento atual](https://medium.com/@aquino.vale/dados-e-o-momento-atual-bd043bff50b0) — artigo
+- [Capítulo 3: O Grão, o Dado e a Máquina — A Nova Cadeia Produtiva Digital](https://medium.com/@aquino.vale/cap%C3%ADtulo-3-o-gr%C3%A3o-o-dado-e-a-m%C3%A1quina-a-nova-cadeia-produtiva-digital-8bac3aab6705) — artigo
+- [Engenharia de Dados e sua importância nos dias atuais](https://medium.com/@aquino.vale/engenharia-de-dados-e-sua-import%C3%A2ncia-nos-dias-atuais-8a614d8c9302) — artigo
+
+**A história da informação**
+
+- [A Energia da Informação: Da Caverna à Inteligência Artificial](https://medium.com/@aquino.vale/a-energia-da-informa%C3%A7%C3%A3o-da-caverna-%C3%A0-intelig%C3%AAncia-artificial-f2936de1a975) — artigo
+- [Capítulo 1: A Energia da Informação e o Alvorecer da Linguagem](https://medium.com/@aquino.vale/cap%C3%ADtulo-1-a-energia-da-informa%C3%A7%C3%A3o-e-o-alvorecer-da-linguagem-7da25ad2c771) — artigo
+
+🇬🇧 Desafio Bilíngue: leia este artigo em inglês e converse sobre ele com o Cogno, em inglês, para ganhar a insígnia Bilíngue.
+
+- [Evolution: Coming out of the caves and into the future](https://medium.com/@aquino.vale/evolution-coming-out-of-the-caves-and-into-the-future-275762ed39c)
+<!-- videos:fim aprofundar -->
 
 ---
 

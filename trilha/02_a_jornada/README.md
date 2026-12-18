@@ -42,6 +42,12 @@ make conferir e=2
 Saída esperada: **✅ Etapa 2 conferida**. Na Jornada, o **Conferir** da tela **Meu trabalho** roda
 este mesmo comando.
 
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Linux (2.11) - Mostrando comandos básicos](https://www.youtube.com/watch?v=LZ24qnjmzFE)
+<!-- videos:fim -->
+
 ---
 
 # ➡️ Continue em [trilha/03_git/README.md](../03_git/README.md)

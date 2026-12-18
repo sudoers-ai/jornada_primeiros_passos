@@ -45,6 +45,12 @@ Troque os `...` pelo que quiser (ou edite o arquivo depois). Rode `git status` d
 make conferir e=3
 ```
 
+<!-- videos:inicio -->
+## 🎬 Vídeos desta etapa
+
+- [Aula 02 -  Git New Game](https://www.youtube.com/watch?v=FGNX5V7Ug-8)
+<!-- videos:fim -->
+
 ---
 
 # ➡️ Continue em [trilha/04_comandos/README.md](../04_comandos/README.md)

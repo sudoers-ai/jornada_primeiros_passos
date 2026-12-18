@@ -1,6 +1,6 @@
 # Dois ramos mexeram na mesma linha
 
-**De:** Fábio, da Plataforma
+**De:** Mariana, da Plataforma de Dados
 
 > Em `chamados/s1_config`, o ramo `timeout` mudou o tempo limite para 30, e a `main`
 > mudou a mesma linha para ligar o cache. Junte o ramo `timeout` na `main`, ficando com
