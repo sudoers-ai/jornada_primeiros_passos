@@ -1,6 +1,6 @@
 # Quem mudou o horário da reunião?
 
-**De:** Carla, da Secretaria
+**De:** Teresa, diretora de Operações
 
 > A agenda do time fica num repositório próprio, `chamados/p1_agenda`. Alguém mudou o
 > horário da reunião de segunda, e ninguém assume. Descubra quem foi e escreva o nome
