@@ -25,7 +25,14 @@ jobs:
 
   na-liga-linux:
     runs-on: ubuntu-latest
-    container: ghcr.io/sudoers-ai/liga-linux:2027.1
+    # O container roda como o usuario do runner (uid 1001), nao como root (o
+    # padrao da imagem). Assim o checkout e o workspace ficam do runner, e o
+    # passo "Stop containers" do fim do job (que roda no host, como o runner)
+    # consegue acessa-los. Como root, o workspace vira de root e esse cleanup
+    # falha com "Permission denied" — a conferencia em si ja passa.
+    container:
+      image: ghcr.io/sudoers-ai/liga-linux:2027.1
+      options: --user 1001:1001
     steps:
       - uses: actions/checkout@v4
       - name: conferir os chamados na imagem da Liga
