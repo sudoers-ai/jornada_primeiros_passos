@@ -1,4 +1,4 @@
-# 2 · Git: o repositório é do curso, o trabalho é seu
+# 3 · Git: o repositório é do curso, o trabalho é seu
 
 > ⬅️ [Etapa 2](../02_a_jornada/README.md) · [README principal](../../README.md) · Etapa 3 de 5
 

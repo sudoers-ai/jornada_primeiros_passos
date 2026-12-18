@@ -1,4 +1,4 @@
-# 1 · A Jornada e o terminal
+# 2 · A Jornada e o terminal
 
 > ⬅️ [Etapa 1](../01_sua_maquina/README.md) · [README principal](../../README.md) · Etapa 2 de 5
 
