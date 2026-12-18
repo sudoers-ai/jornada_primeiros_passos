@@ -67,6 +67,11 @@ cd jornada_primeiros_passos
 * `make status`: as etapas feitas, os chamados e o próximo passo.
 * `make conferir e=N`: confere a etapa N, item por item. A última linha diz o que falta.
 
+> **Opcional — conferir na imagem da Liga.** As outras disciplinas rodam numa imagem
+> pronta da Liga. Esta roda direto na sua máquina, porque o **Git** é a lição. Mesmo
+> assim, se você tiver o Docker, `make conferir-liga` roda a conferência dos chamados
+> dentro da imagem `liga-linux` da Liga, sem mexer na sua máquina.
+
 ## 🚨 Chamados do dia a dia
 
 Depois da trilha, os chamados: alguém da Liga pede algo, e o problema aparece **na sua pasta**.
@@ -96,8 +101,8 @@ Do `p1` em diante, cada chamado cria um repositório pequeno em `chamados/`, só
 treina à vontade sem mexer no repositório do curso.
 
 > Quem é da Liga Sudoers (Os escolhidos) abre os chamados pela **Jornada**, na tela
-> **Meu trabalho**. Lá o chamado tem relógio, cada dica mostra o preço antes de abrir e
-> cada chamado resolvido vale 🪙 moedas da Liga.
+> **Meu trabalho**. Lá o chamado tem relógio, cada dica mostra o custo antes de abrir e
+> cada chamado resolvido conta pontos na Liga.
 
 Para quem mantém o repositório: [como os chamados são feitos](./cenarios/README.md).
 

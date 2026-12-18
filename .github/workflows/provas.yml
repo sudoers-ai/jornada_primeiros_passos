@@ -1,0 +1,34 @@
+# Prova publica da disciplina (roda nos servidores gratuitos do GitHub).
+# Esta disciplina roda na maquina do aluno (git, make e bash), SEM Docker e
+# SEM dados: por isso nao ha "make instalar". Contrato do Makefile:
+#   testar-sem-solucao = as etapas e os chamados reprovam sem nada feito + docs.
+#   testar-com-solucao SOLUCOES=<pasta> = com as solucoes privadas, aprovam
+#                      (usado so pelo repositorio privado de provas).
+# A conferencia dos chamados tambem roda na imagem liga-linux da familia, a
+# mesma opcao que a disciplina oferece com "make conferir-liga". Nenhum passo
+# imprime solucao nem gabarito: so o nome do item e aprovado/reprovado.
+name: provas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  na-maquina:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: testar sem solucao
+        run: make testar-sem-solucao
+
+  na-liga-linux:
+    runs-on: ubuntu-latest
+    container: ghcr.io/sudoers-ai/liga-linux:2027.1
+    steps:
+      - uses: actions/checkout@v4
+      - name: conferir os chamados na imagem da Liga
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          bash scripts/testar_cenarios.sh

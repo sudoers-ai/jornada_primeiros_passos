@@ -1,6 +1,6 @@
 # O .gitignore não funciona
 
-**De:** Hugo, da Engenharia
+**De:** Diego, da Engenharia de Dados
 
 > Em `chamados/s3_relatorio`, a pasta `saida/` está no `.gitignore`, mas o git continua
 > mostrando `saida/resultado.csv` modificado a cada execução. Faça o git parar de

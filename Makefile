@@ -8,7 +8,13 @@
 .DEFAULT_GOAL := ajuda
 SHELL := /bin/bash
 
-.PHONY: ajuda verificar status conferir saudacao limpar cenario dica cenarios testar-cenarios testar-dicas
+# A familia de imagens da Liga (so para a conferencia OPCIONAL em container;
+# a disciplina roda direto na sua maquina). Vem do liga.versao.
+FAMILIA    := $(shell sed -n 's/^FAMILIA=//p' liga.versao 2>/dev/null)
+LIGA_LINUX := ghcr.io/sudoers-ai/liga-linux:$(FAMILIA)
+
+.PHONY: ajuda verificar status conferir saudacao limpar cenario dica cenarios testar-cenarios testar-dicas \
+        conferir-liga testar-etapas testar-docs testar-sem-solucao testar-com-solucao
 
 ajuda:       ## mostra esta ajuda
 	@echo ""
@@ -51,3 +57,26 @@ testar-cenarios: ## (manutencao) abre, reprova e desfaz cada chamado; s=PASTA te
 
 testar-dicas: ## (manutencao) segue a dica 3 de cada chamado ao pe da letra, numa copia, e confere (c=s1 so um)
 	@bash scripts/testar_dicas.sh $(c)
+
+# ---------------------------------------------------------- conferir na imagem da Liga
+conferir-liga: ## (opcional) confere os chamados na imagem liga-linux da Liga (precisa de Docker; a sua maquina nao muda)
+	@command -v docker >/dev/null 2>&1 || { echo "  Docker nao encontrado. Esta disciplina roda direto na sua maquina (git, make e bash); rodar na imagem da Liga e so uma opcao."; exit 1; }
+	@echo "  Conferindo os chamados em $(LIGA_LINUX) (a sua maquina nao muda)..."
+	@docker run --rm --memory=1g -v "$(CURDIR)":/curso -w /curso $(LIGA_LINUX) \
+	  bash -lc 'git config --global --add safe.directory /curso && bash scripts/testar_cenarios.sh'
+
+# -------------------------------------------------------- provas (publico/privado)
+testar-etapas: ## (manutencao) as etapas da trilha reprovam numa copia sem nada feito
+	@bash scripts/testar_etapas.sh
+
+testar-docs: ## (manutencao) sentinela: a familia fixada, sem latest, e os links do README
+	@bash scripts/testar_docs.sh
+
+testar-sem-solucao: ## (prova publica) etapas e chamados reprovam sem nada feito + docs
+	@$(MAKE) --no-print-directory testar-etapas
+	@bash scripts/testar_cenarios.sh
+	@$(MAKE) --no-print-directory testar-docs
+
+testar-com-solucao: ## (prova privada) aplica as solucoes: aprovam (SOLUCOES=<pasta das solucoes>)
+	@test -n "$(SOLUCOES)" || (echo "uso: make testar-com-solucao SOLUCOES=<pasta das solucoes>" && exit 1)
+	@bash scripts/testar_cenarios.sh "$(SOLUCOES)"

@@ -1,6 +1,6 @@
 # O arquivo de boas-vindas sumiu
 
-**De:** Marta, do Atendimento
+**De:** Carla, do Atendimento
 
 > O arquivo `docs/boas_vindas.md`, que todo aluno novo lê, sumiu da sua cópia do
 > repositório. Traga ele de volta, igualzinho ao do curso.
