@@ -1,5 +1,8 @@
 # 🧭 Liga Sudoers — Primeiros passos na Jornada
 
+> 🗺️ **Na Jornada, este curso é «A tela preta que dá medo».** O treino antes de tudo: instalar a Jornada na sua máquina, o terminal, o make e o Git do dia a dia, em 5 etapas e 9 chamados curtos. Não precisa de Docker.
+> Veja onde ele fica no [Mapa da Jornada](https://sudoers-ai.github.io/#/mapa/jornada_primeiros_passos) e [como a Jornada funciona](https://sudoers-ai.github.io/#/como).
+
 > A Liga Sudoers recebe você no time de dados. Antes das disciplinas de verdade, um treino
 > curto, **sem Docker**: usar a Jornada, o terminal, o `make` e o mínimo de Git que todas
 > as outras disciplinas pressupõem.
