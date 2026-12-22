@@ -18,12 +18,12 @@ a Jornada confere e diz o que falta.
 |---|---|
 | 🐧 Linux (Ubuntu) | `sudo apt update && sudo apt install -y git python3 make` |
 | 🍎 Mac | `xcode-select --install` (traz `git`, `python3` e `make`) |
-| 🪟 Windows | o **Ubuntu do WSL2**: no PowerShell como administrador, `wsl --install`, reinicie e abra o **Ubuntu** pelo menu Iniciar. Dentro dele, o comando do Linux. |
+| 🪟 Windows | nada antes: o instalador do Passo a passo, no PowerShell, cuida do resto e diz o que fazer se faltar o WSL ou o Ubuntu |
 
 ## Usa Windows? O que é o WSL
 
 O **WSL** é um Linux que roda dentro do Windows, instalado pelo próprio Windows (é o
-`wsl --install` da tabela acima). Ele não formata o computador, não apaga os seus arquivos e
+`wsl --install -d Ubuntu` do Passo a passo). Ele não formata o computador, não apaga os seus arquivos e
 não troca o seu Windows: o **Ubuntu** abre pelo menu Iniciar, como outro programa qualquer.
 
 Dá para desinstalar depois ([como fazer, no site da Microsoft](https://learn.microsoft.com/pt-br/windows/wsl/basic-commands#unregister-or-uninstall-a-linux-distribution)).
@@ -36,7 +36,9 @@ Calma, nada quebrou: o terminal só não achou o que você pediu. Confira nesta 
 **1. Foi no lugar certo?** Olhe o começo da linha em que você digita:
 
 - `PS C:\...>` é o **PowerShell**. Nele, em vez de «command not found», aparece que o termo
-  «não é reconhecido» (em inglês, *is not recognized*). Abra o **Ubuntu** e digite lá.
+  «não é reconhecido» (em inglês, *is not recognized*). Abra o **Ubuntu** e digite lá. A
+  exceção são a instalação e o comando `jornada`, que no Windows você digita no PowerShell: se
+  `jornada` não for reconhecido, feche e abra o PowerShell.
 - Algo como `ana@notebook:~$` é o **Ubuntu**: o lugar é esse.
 
 **2. Está na pasta do curso?** Vale para os comandos `make`. Fora dela, a mensagem é outra:
@@ -58,7 +60,23 @@ comando que instala. Para `git`, `python3` e `make`, ele está na tabela acima.
 
 ## Passo a passo
 
-**1. Abra um terminal.** No Linux e no Mac, o Terminal. No Windows, o **Ubuntu** (e não o PowerShell).
+**1. Abra um terminal.** No Linux e no Mac, o Terminal. No Windows, o **PowerShell**.
+
+### No Windows: os passos 2 e 3 são um instalador só
+
+```powershell
+irm https://raw.githubusercontent.com/sudoers-ai/jornada_app/main/install.ps1 -OutFile "$env:TEMP\jornada.ps1"
+powershell -ExecutionPolicy Bypass -File "$env:TEMP\jornada.ps1"
+```
+
+Saída esperada, no fim: **Jornada instalada.** Feche e abra o PowerShell e siga para o passo 4.
+Se antes disso aparecer «Falta o Docker no Ubuntu», pode seguir: esta disciplina não usa Docker.
+
+> **Se faltar o WSL ou o Ubuntu,** o script diz o que fazer e para. Abra o PowerShell **como
+> administrador**, rode `wsl --install -d Ubuntu`, reinicie o computador, abra o **Ubuntu** pelo menu
+> Iniciar, crie o usuário e a senha que ele pede e rode de novo os dois comandos acima.
+
+### No Ubuntu e no Mac: os passos 2 e 3
 
 **2. Baixe a Jornada com o git:**
 
@@ -82,7 +100,9 @@ e pode rodar de novo quantas vezes precisar: rodar de novo atualiza a Jornada.
 
 > **Se deu errado:** "falta instalar git" ou "falta instalar python3" diz o que instalar.
 
-**4. Abra a Jornada:**
+### Em todos os sistemas
+
+**4. Abra a Jornada** (no Windows, no PowerShell ou pelo atalho **Jornada** na área de trabalho):
 
 ```bash
 jornada
@@ -92,7 +112,8 @@ O navegador abre sozinho. Se não abrir, copie o endereço que aparece no termin
 Deixe esse terminal aberto enquanto estuda: `Ctrl+C` encerra a Jornada.
 
 > **Se deu errado:** "jornada: command not found" quer dizer que o terminal ainda não conhece o
-> comando. Feche e abra o terminal, ou rode `~/.local/bin/jornada`.
+> comando. Feche e abra o terminal, ou rode `~/.local/bin/jornada`. No PowerShell, a mensagem é que
+> `jornada` não é reconhecido: feche e abra o PowerShell.
 
 **5. Instale esta disciplina pela sua Jornada.** Na tela inicial, no **Mapa da Jornada**, ache
 **Primeiros passos na Jornada** (o primeiro curso, com **Comece aqui**), clique em **Instalar** e

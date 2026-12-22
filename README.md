@@ -28,10 +28,10 @@ Só quatro coisas. Nada de Docker nesta disciplina.
 
 ### 🪟 Estou no Windows
 
-Use o **Ubuntu do WSL2**, e não o PowerShell. Se ainda não tem: abra o PowerShell como
-administrador, rode `wsl --install`, reinicie e abra o **Ubuntu** pelo menu Iniciar. Dentro
-dele: `sudo apt update && sudo apt install -y git make python3`. Clone o repositório na sua pasta do
-Ubuntu (`~`), e não em `/mnt/c`: lá tudo fica lento.
+A disciplina roda no **Ubuntu do WSL2**. A Jornada você instala e abre pelo PowerShell, como no
+passo 1 de «Começando em 5 minutos»: o instalador põe `git`, `make` e `python3` no Ubuntu. Se
+baixar este repositório pelo terminal, use o do **Ubuntu** e a sua pasta (`~`), e não
+`/mnt/c`: lá tudo fica lento.
 
 ### 🐧 Estou no Linux ou no Mac
 
@@ -39,8 +39,24 @@ Linux: `sudo apt install -y git make python3`. Mac: `xcode-select --install` ins
 
 ## ▶️ Começando em 5 minutos
 
-**1. Instale a Jornada na sua máquina,** com os seus próprios comandos: é a
-[etapa 1](./trilha/01_sua_maquina/README.md). O site da Jornada só mostra; o laboratório roda na sua máquina.
+**1. Instale a Jornada na sua máquina,** com os seus próprios comandos. O site da Jornada só
+mostra; o laboratório roda na sua máquina.
+
+No **Windows**, no PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/sudoers-ai/jornada_app/main/install.ps1 -OutFile "$env:TEMP\jornada.ps1"
+powershell -ExecutionPolicy Bypass -File "$env:TEMP\jornada.ps1"
+```
+
+No **Ubuntu** ou no **Mac**, no terminal:
+
+```bash
+git clone https://github.com/sudoers-ai/jornada_app.git ~/.local/share/jornada
+bash ~/.local/share/jornada/install.sh
+```
+
+O passo a passo, e o que fazer se algo faltar, está na [etapa 1](./trilha/01_sua_maquina/README.md).
 
 **2. Baixe este repositório.** Na sua Jornada, clique em **Instalar** na disciplina. No terminal:
 
