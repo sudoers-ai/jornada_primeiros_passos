@@ -104,6 +104,10 @@ treina à vontade sem mexer no repositório do curso.
 > **Meu trabalho**. Lá o chamado tem relógio, cada dica mostra o custo antes de abrir e
 > cada chamado resolvido vale tokens de conhecimento da Liga.
 
+> 👥 **Ainda não é da Liga?** Entre no grupo da Liga no WhatsApp e fale com o Cogno:
+> [chat do Cogno](https://chat.whatsapp.com/H4YLXAEe17L5ZasNJ1jmXf). É pelo Cogno que você entra na
+> Liga e acompanha a sua jornada.
+
 Para quem mantém o repositório: [como os chamados são feitos](./cenarios/README.md).
 
 ## 🧰 Comandos do dia a dia
