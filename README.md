@@ -80,6 +80,8 @@ cd jornada_primeiros_passos
 
 É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
 
+Já baixou em outra pasta e ainda não clicou em **Instalar**? No terminal, crie a pasta com `mkdir -p ~/jornada`, mova o curso com `mv ~/jornada_primeiros_passos ~/jornada/` (se você baixou em outro lugar, troque `~/jornada_primeiros_passos` por ele) e recarregue a página. Se já clicou, peça ajuda na Recepção da Liga antes de mover.
+
 **3. Veja os comandos:** digite `make ajuda` no terminal da disciplina, dentro da Jornada, ou na
 janela do passo 2 (no Windows, o **Ubuntu**). Saída esperada: a lista, começando por `make ajuda`.
 
