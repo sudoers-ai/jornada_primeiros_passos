@@ -184,10 +184,6 @@ Aulas e artigos mais longos, para quem quer ir além da trilha.
 
 - [A Energia da Informação: Da Caverna à Inteligência Artificial](https://medium.com/@aquino.vale/a-energia-da-informa%C3%A7%C3%A3o-da-caverna-%C3%A0-intelig%C3%AAncia-artificial-f2936de1a975) — artigo
 - [Capítulo 1: A Energia da Informação e o Alvorecer da Linguagem](https://medium.com/@aquino.vale/cap%C3%ADtulo-1-a-energia-da-informa%C3%A7%C3%A3o-e-o-alvorecer-da-linguagem-7da25ad2c771) — artigo
-
-🇬🇧 Desafio Bilíngue: leia este artigo em inglês e converse sobre ele com o Cogno, em inglês, para ganhar a insígnia Bilíngue.
-
-- [Evolution: Coming out of the caves and into the future](https://medium.com/@aquino.vale/evolution-coming-out-of-the-caves-and-into-the-future-275762ed39c)
 <!-- videos:fim aprofundar -->
 
 ---
