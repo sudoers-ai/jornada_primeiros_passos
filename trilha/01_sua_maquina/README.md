@@ -20,6 +20,42 @@ a Jornada confere e diz o que falta.
 | 🍎 Mac | `xcode-select --install` (traz `git`, `python3` e `make`) |
 | 🪟 Windows | o **Ubuntu do WSL2**: no PowerShell como administrador, `wsl --install`, reinicie e abra o **Ubuntu** pelo menu Iniciar. Dentro dele, o comando do Linux. |
 
+## Usa Windows? O que é o WSL
+
+O **WSL** é um Linux que roda dentro do Windows, instalado pelo próprio Windows (é o
+`wsl --install` da tabela acima). Ele não formata o computador, não apaga os seus arquivos e
+não troca o seu Windows: o **Ubuntu** abre pelo menu Iniciar, como outro programa qualquer.
+
+Dá para desinstalar depois ([como fazer, no site da Microsoft](https://learn.microsoft.com/pt-br/windows/wsl/basic-commands#unregister-or-uninstall-a-linux-distribution)).
+Só saiba antes: ao remover o Ubuntu, vai junto o que você guardou **dentro dele**.
+
+## Apareceu «command not found»?
+
+Calma, nada quebrou: o terminal só não achou o que você pediu. Confira nesta ordem.
+
+**1. Foi no lugar certo?** Olhe o começo da linha em que você digita:
+
+- `PS C:\...>` é o **PowerShell**. Nele, em vez de «command not found», aparece que o termo
+  «não é reconhecido» (em inglês, *is not recognized*). Abra o **Ubuntu** e digite lá.
+- Algo como `ana@notebook:~$` é o **Ubuntu**: o lugar é esse.
+
+**2. Está na pasta do curso?** Vale para os comandos `make`. Fora dela, a mensagem é outra:
+`make: *** No rule to make target 'conferir'.  Stop.` Digite `pwd`: o endereço deve terminar em
+`jornada_primeiros_passos`. Se instalou o curso pela Jornada, vá até ele com
+`cd ~/jornada/jornada_primeiros_passos` (se baixou com `git clone`, é `cd ~/jornada_primeiros_passos`).
+O terminal de dentro da disciplina já abre na pasta certa.
+
+**3. O programa está instalado?** Digite o nome dele com `--version`, por exemplo
+`make --version`. Apareceu um número de versão: está instalado. Se não estiver, o Ubuntu
+costuma responder `Command 'make' not found, but can be installed with:` e mostrar embaixo o
+comando que instala. Para `git`, `python3` e `make`, ele está na tabela acima.
+
+**Continuou travado? Peça ajuda no grupo da Liga**, no WhatsApp. Mande de uma vez:
+
+1. o comando que você digitou;
+2. a mensagem completa que apareceu (copiada, ou uma foto da tela inteira);
+3. o seu sistema: Windows, Mac ou Linux.
+
 ## Passo a passo
 
 **1. Abra um terminal.** No Linux e no Mac, o Terminal. No Windows, o **Ubuntu** (e não o PowerShell).
