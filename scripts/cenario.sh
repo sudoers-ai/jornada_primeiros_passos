@@ -9,6 +9,8 @@
 #   make cenarios         os chamados: abertos, resolvidos e as dicas vistas
 #   make cenario c=0      desfaz os chamados abertos (os seus arquivos ficam)
 #
+# Abrir de novo refaz o problema: o que voce mudou fica antes em chamados/, com .anterior no nome.
+#
 # Cada chamado e uma pasta em cenarios/<c>/ (veja cenarios/README.md). O
 # estado fica em .cenarios/, fora do git. O repositorio nao cuida de pontos
 # nem do relogio: isso e da Jornada.
@@ -56,13 +58,34 @@ commit_como() {   # commit_como <pasta> <autor> <dia AAAA-MM-DD> <mensagem>
       GIT_COMMITTER_NAME="$2" GIT_COMMITTER_EMAIL="$email" GIT_COMMITTER_DATE="$quando" git commit -q -m "$4" )
 }
 limpo() { [ -z "$(git -C "$1" status --porcelain)" ]; }
+# ---- antes de apagar ou trocar algo que o aluno mudou, uma copia: .anterior, .anterior2, .anterior3...
+copiar() {   # copiar <origem> <destino sem o .anterior> [extensao]: nunca por cima de outra copia
+  local destino="$2.anterior${3:-}" n=2
+  while [ -e "$destino" ]; do destino="$2.anterior$n${3:-}"; n=$((n + 1)); done
+  mkdir -p chamados
+  if ! cp -Rp "$1" "$destino" 2>/dev/null; then
+    rm -rf "$destino"      # so a copia pela metade
+    recusa "Não consegui guardar a sua versão de $1. Nada foi apagado."
+  fi
+  echo -e "  ${C}A versão que você tinha de $1 ficou em $destino${F}"
+}
+repos_do() { ls -d chamados/"$1"_* 2>/dev/null | grep -v '\.anterior'; }   # os repositorios de brinquedo do chamado
+retrato() {   # o que ha num repositorio: ramo, ramos e commits (ate os fora de ramo), preparado e arquivos
+  ( cd "$1" 2>/dev/null || exit 0
+    export GIT_DIR=.git GIT_WORK_TREE=.      # sem o .git dele, nao vale o do curso
+    cat .git/HEAD; git for-each-ref; git rev-list --all --reflog | sort; git diff --cached; git diff
+    find . -path ./.git -prune -o -type f -exec cksum {} + | sort ) 2>/dev/null | cksum
+}
+guardar() {   # guardar <c>: copia cada repositorio que mudou desde que o chamado abriu
+  local r
+  for r in $(repos_do "$1"); do
+    [ "$(retrato "$r")" = "$(cat "$ESTADO/$1.inicial" 2>/dev/null)" ] || copiar "$r" "$r"
+  done
+}
 # um arquivo de resposta em chamados/: guarda a versao anterior, se for diferente
 entregar() {   # entregar <arquivo> <conteudo>
   mkdir -p chamados
-  if [ -f "$1" ] && ! printf '%s\n' "$2" | cmp -s - "$1"; then
-    cp "$1" "${1%.*}.anterior.${1##*.}"
-    echo -e "  ${C}A versão que você tinha de $1 ficou em ${1%.*}.anterior.${1##*.}${F}"
-  fi
+  if [ -f "$1" ] && ! printf '%s\n' "$2" | cmp -s - "$1"; then copiar "$1" "${1%.*}" ".${1##*.}"; fi
   printf '%s\n' "$2" > "$1"
 }
 resposta() { grep -v '^[[:space:]]*#' "$1" 2>/dev/null | tr -s '[:space:]' ' '; }   # o arquivo sem os comentarios
@@ -73,7 +96,7 @@ abrir() {
   if [ "$c" = 0 ]; then
     for x in $(existentes); do
       [ -f "$ESTADO/$x.aberto" ] || continue
-      ( CHAMADO=$x; . "cenarios/$x/desfazer.sh" )
+      ( CHAMADO=$x; . "cenarios/$x/desfazer.sh" ) || exit 1
       rm -f "$ESTADO/$x.aberto"; feitos="$feitos $x"
     done
     if [ -z "$feitos" ]; then echo "  Nenhum chamado aberto. Para ver todos: make cenarios"; return 0; fi
@@ -89,13 +112,15 @@ abrir() {
     fi
     cp "cenarios/$c/consulta.sql" "chamados/$c.sql"
   fi
+  guardar "$c"
   ( CHAMADO=$c; . "cenarios/$c/abrir.sh" ) || exit 1
+  for x in $(repos_do "$c"); do retrato "$x"; done > "$ESTADO/$c.inicial"
   agora > "$ESTADO/$c.aberto"
   rm -f "$ESTADO/$c.resolvido"
   echo
   md "cenarios/$c/chamado.md"
   echo
-  pastas=$(ls -d chamados/"$c"_* chamados/"$c".* 2>/dev/null | grep -v '\.anterior\.' || true)
+  pastas=$(ls -d chamados/"$c"_* chamados/"$c".* 2>/dev/null | grep -v '\.anterior' || true)
   if [ -n "$pastas" ]; then
     echo -e "  ${N}📂 Onde fica:${F} ${C}(os caminhos do chamado são a partir de $(pwd))${F}"
     for x in $pastas; do echo "     $(pwd)/$x"; done

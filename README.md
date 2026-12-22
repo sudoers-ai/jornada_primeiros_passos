@@ -132,7 +132,7 @@ São 9, em três níveis, e juntos são um minicurso de Git:
 | `make cenario c=j1` | abre o chamado `j1`: cria o problema e mostra o pedido |
 | `make dica c=j1` | a próxima dica (são 3: onde olhar, o que fazer, como resolver) |
 | `make conferir c=j1` | resolveu? |
-| `make cenario c=0` | desfaz os chamados abertos (os seus arquivos ficam) |
+| `make cenario c=0` | desfaz os chamados abertos (os seus arquivos ficam; ao abrir de novo, o que você mudou fica guardado, como em `chamados/p2_site.anterior`) |
 
 Do `p1` em diante, cada chamado cria um repositório pequeno em `chamados/`, só dele: você
 treina à vontade sem mexer no repositório do curso.
