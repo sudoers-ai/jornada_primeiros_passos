@@ -97,6 +97,8 @@ janela do passo 2 (no Windows, o **Ubuntu**). Saída esperada: a lista, começan
 | [4 · Comandos com campos](./trilha/04_comandos/README.md) | um comando que pede o seu nome | `make conferir e=4` |
 | [5 · O seu repositório: status, diff, commit e push](./trilha/05_seu_repositorio/README.md) | cria um repositório, faz commits e envia com push | `make conferir e=5` |
 
+Para a entrega contar, clique em **Conferir** no app da Jornada. O `make conferir` no terminal serve para você ver o que falta.
+
 ## 🧭 Onde eu parei? Fiz certo?
 
 * `make status`: as etapas feitas, os chamados e o próximo passo.
