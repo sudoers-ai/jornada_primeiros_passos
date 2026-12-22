@@ -152,8 +152,8 @@ treina à vontade sem mexer no repositório do curso.
 > No app da Jornada, faça o cadastro com o mesmo e-mail e abra **Meu trabalho** neste curso. Cole o código de
 > abertura no campo **Código do Cogno** e clique em **Colar**. No fim, clique em **Entregar**, depois em
 > **Copiar a chave**, e cole essa chave de entrega no grupo da Liga, e não no privado do Oráculo.
-> O Cogno faz uma pergunta: segure a mensagem dele, toque em **Responder** e mande só a letra. Ele devolve um
-> crédito (começa com `CREDITO-`): cole no mesmo campo **Código do Cogno**.
+> O Cogno pode fazer uma pergunta: segure a mensagem dele, toque em **Responder** e mande só a letra. Depois ele
+> devolve o crédito (começa com `CREDITO-`): copie a mensagem inteira e cole no mesmo campo **Código do Cogno**.
 > É pelo Cogno que você entra na Liga e acompanha a sua jornada.
 
 Para quem mantém o repositório: [como os chamados são feitos](./cenarios/README.md).
