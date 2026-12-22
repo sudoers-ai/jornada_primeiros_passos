@@ -94,8 +94,9 @@ Deixe esse terminal aberto enquanto estuda: `Ctrl+C` encerra a Jornada.
 > **Se deu errado:** "jornada: command not found" quer dizer que o terminal ainda não conhece o
 > comando. Feche e abra o terminal, ou rode `~/.local/bin/jornada`.
 
-**5. Instale esta disciplina pela sua Jornada.** Na tela inicial, na aba **Fundamentos**, clique
-em **Instalar** em **Primeiros passos na Jornada** e depois em **Abrir**. Daqui em diante, você
+**5. Instale esta disciplina pela sua Jornada.** Na tela inicial, no **Mapa da Jornada**, ache
+**Primeiros passos na Jornada** (o primeiro curso, com **Comece aqui**), clique em **Instalar** e
+depois em **Abrir**. Daqui em diante, você
 segue este mesmo roteiro dentro da sua Jornada, com o terminal ao lado.
 
 ## Antes de seguir
