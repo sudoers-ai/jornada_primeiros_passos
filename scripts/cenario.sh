@@ -59,7 +59,7 @@ limpo() { [ -z "$(git -C "$1" status --porcelain)" ]; }
 # um arquivo de resposta em chamados/: guarda a versao anterior, se for diferente
 entregar() {   # entregar <arquivo> <conteudo>
   mkdir -p chamados
-  if [ -f "$1" ] && [ "$(cat "$1")" != "$2" ]; then
+  if [ -f "$1" ] && ! printf '%s\n' "$2" | cmp -s - "$1"; then
     cp "$1" "${1%.*}.anterior.${1##*.}"
     echo -e "  ${C}A versão que você tinha de $1 ficou em ${1%.*}.anterior.${1##*.}${F}"
   fi

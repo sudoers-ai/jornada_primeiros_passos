@@ -14,7 +14,7 @@ FAMILIA    := $(shell sed -n 's/^FAMILIA=//p' liga.versao 2>/dev/null)
 LIGA_LINUX := ghcr.io/sudoers-ai/liga-linux:$(FAMILIA)
 
 .PHONY: guarda-apagar ajuda verificar status conferir saudacao limpar cenario dica cenarios testar-cenarios testar-dicas \
-        conferir-liga testar-etapas testar-docs testar-sem-solucao testar-com-solucao
+        conferir-liga testar-etapas testar-reabrir testar-docs testar-sem-solucao testar-com-solucao
 
 ajuda:       ## mostra esta ajuda
 	@echo ""
@@ -72,6 +72,9 @@ conferir-liga: ## (opcional) confere os chamados na imagem liga-linux da Liga (p
 testar-etapas: ## (manutencao) as etapas da trilha reprovam numa copia sem nada feito
 	@bash scripts/testar_etapas.sh
 
+testar-reabrir: ## (manutencao) abrir um chamado de novo nao perde o que e do aluno, numa copia
+	@bash scripts/testar_reabrir.sh
+
 testar-docs: ## (manutencao) sentinela: a familia fixada, sem latest, e os links do README
 	@bash scripts/testar_docs.sh
 
@@ -86,6 +89,7 @@ guarda-apagar:
 testar-sem-solucao: guarda-apagar ## (prova publica) etapas e chamados reprovam sem nada feito + docs
 	@$(MAKE) --no-print-directory testar-etapas
 	@bash scripts/testar_cenarios.sh
+	@$(MAKE) --no-print-directory testar-reabrir
 	@$(MAKE) --no-print-directory testar-docs
 
 testar-com-solucao: ## (prova privada) aplica as solucoes: aprovam (SOLUCOES=<pasta das solucoes>)
