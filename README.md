@@ -56,16 +56,28 @@ git clone https://github.com/sudoers-ai/jornada_app.git ~/.local/share/jornada
 bash ~/.local/share/jornada/install.sh
 ```
 
+**Depois, abra a Jornada:**
+
+* instalou pelo PowerShell: feche o PowerShell, abra de novo e digite `jornada` (ou use o
+  atalho **Jornada** da área de trabalho);
+* instalou pelo Ubuntu ou no Mac: digite `jornada` ali mesmo. Se aparecer «command not found»,
+  digite `~/.local/bin/jornada`.
+
+A Jornada abre no navegador. Deixe essa janela do terminal aberta.
+
 O passo a passo, e o que fazer se algo faltar, está na [etapa 1](./trilha/01_sua_maquina/README.md).
 
-**2. Baixe este repositório.** Na sua Jornada, clique em **Instalar** na disciplina. No terminal:
+**2. Baixe este repositório.** Na sua Jornada, clique em **Instalar** em **Primeiros passos na
+Jornada** e depois em **Abrir**. Prefere o terminal, em vez do clique? Abra outra janela (no
+Windows, o **Ubuntu**, pelo menu Iniciar, e não o PowerShell) e digite:
 
 ```bash
 git clone https://github.com/sudoers-ai/jornada_primeiros_passos.git
 cd jornada_primeiros_passos
 ```
 
-**3. Veja os comandos:** `make ajuda`. Saída esperada: a lista, começando por `make ajuda`.
+**3. Veja os comandos:** digite `make ajuda` no terminal da disciplina, dentro da Jornada, ou na
+janela do passo 2 (no Windows, o **Ubuntu**). Saída esperada: a lista, começando por `make ajuda`.
 
 > **Se deu errado:** "make: command not found" quer dizer que falta o `make` (veja os pré-requisitos).
 

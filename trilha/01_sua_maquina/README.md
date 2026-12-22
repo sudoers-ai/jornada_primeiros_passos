@@ -36,9 +36,10 @@ Calma, nada quebrou: o terminal só não achou o que você pediu. Confira nesta 
 **1. Foi no lugar certo?** Olhe o começo da linha em que você digita:
 
 - `PS C:\...>` é o **PowerShell**. Nele, em vez de «command not found», aparece que o termo
-  «não é reconhecido» (em inglês, *is not recognized*). Abra o **Ubuntu** e digite lá. A
-  exceção são a instalação e o comando `jornada`, que no Windows você digita no PowerShell: se
-  `jornada` não for reconhecido, feche e abra o PowerShell.
+  «não é reconhecido» (em inglês, *is not recognized*). Abra o **Ubuntu** e digite lá. As
+  exceções são o instalador do Windows e o comando `jornada`, que você digita onde instalou:
+  pelo PowerShell, no PowerShell (não reconheceu? feche e abra o PowerShell); pelo Ubuntu, com
+  `git clone` e `install.sh`, no **Ubuntu**.
 - Algo como `ana@notebook:~$` é o **Ubuntu**: o lugar é esse.
 
 **2. Está na pasta do curso?** Vale para os comandos `make`. Fora dela, a mensagem é outra:
@@ -102,7 +103,8 @@ e pode rodar de novo quantas vezes precisar: rodar de novo atualiza a Jornada.
 
 ### Em todos os sistemas
 
-**4. Abra a Jornada** (no Windows, no PowerShell ou pelo atalho **Jornada** na área de trabalho):
+**4. Abra a Jornada** (no Windows, onde você instalou: no PowerShell, onde também vale o atalho
+**Jornada** da área de trabalho, ou no Ubuntu):
 
 ```bash
 jornada
@@ -112,8 +114,9 @@ O navegador abre sozinho. Se não abrir, copie o endereço que aparece no termin
 Deixe esse terminal aberto enquanto estuda: `Ctrl+C` encerra a Jornada.
 
 > **Se deu errado:** "jornada: command not found" quer dizer que o terminal ainda não conhece o
-> comando. Feche e abra o terminal, ou rode `~/.local/bin/jornada`. No PowerShell, a mensagem é que
-> `jornada` não é reconhecido: feche e abra o PowerShell.
+> comando. Feche e abra o terminal, ou rode `~/.local/bin/jornada`. No PowerShell aparece que
+> `jornada` não é reconhecido: se instalou pelo PowerShell, feche e abra; se instalou pelo Ubuntu,
+> digite no **Ubuntu**.
 
 **5. Instale esta disciplina pela sua Jornada.** Na tela inicial, no **Mapa da Jornada**, ache
 **Primeiros passos na Jornada** (o primeiro curso, com **Comece aqui**), clique em **Instalar** e
