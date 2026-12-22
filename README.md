@@ -135,12 +135,12 @@ treina à vontade sem mexer no repositório do curso.
 > **Meu trabalho**. Lá o chamado tem relógio, cada dica mostra o custo antes de abrir e
 > cada chamado resolvido vale tokens de conhecimento da Liga.
 
-> 👥 **Ainda não é da Liga?** Entre no grupo da Liga no WhatsApp e fale com o Cogno:
-> [chat do Cogno](https://chat.whatsapp.com/H4YLXAEe17L5ZasNJ1jmXf). É pelo Cogno que você entra na
-> Liga e acompanha a sua jornada. Antes, faça o seu cadastro em [Entrar na Liga](https://sudoers-ai.github.io/#/entrar)
-> e mande o certificado no grupo ou no privado do Oráculo. No grupo, o Cogno responde com um link: toque nele
-> e envie a mensagem pronta. No privado, ele responde direto. Nos dois casos, o código de abertura (começa com
-> `OS-`) chega no seu privado.
+> 👥 **Ainda não é da Liga?** Primeiro, faça o seu cadastro em [Entrar na Liga](https://sudoers-ai.github.io/#/entrar):
+> você recebe o seu certificado de aluno. Depois, entre no grupo da Liga no WhatsApp, o
+> [chat do Cogno](https://chat.whatsapp.com/H4YLXAEe17L5ZasNJ1jmXf), e mande o certificado no grupo ou no privado do Oráculo.
+> No grupo, o Cogno responde com um link: toque nele e envie a mensagem pronta. No privado, ele responde direto.
+> Nos dois casos, o código de abertura (começa com `OS-`) chega no seu privado.
+> É pelo Cogno que você entra na Liga e acompanha a sua jornada.
 
 Para quem mantém o repositório: [como os chamados são feitos](./cenarios/README.md).
 
