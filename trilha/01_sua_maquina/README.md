@@ -44,8 +44,7 @@ Calma, nada quebrou: o terminal só não achou o que você pediu. Confira nesta 
 
 **2. Está na pasta do curso?** Vale para os comandos `make`. Fora dela, a mensagem é outra:
 `make: *** No rule to make target 'conferir'.  Stop.` Digite `pwd`: o endereço deve terminar em
-`jornada_primeiros_passos`. Se instalou o curso pela Jornada, vá até ele com
-`cd ~/jornada/jornada_primeiros_passos` (se baixou com `git clone`, é `cd ~/jornada_primeiros_passos`).
+`jornada_primeiros_passos`. Para ir até ele, digite `cd ~/jornada/jornada_primeiros_passos`.
 O terminal de dentro da disciplina já abre na pasta certa.
 
 **3. O programa está instalado?** Digite o nome dele com `--version`, por exemplo

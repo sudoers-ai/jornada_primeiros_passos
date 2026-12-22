@@ -69,12 +69,16 @@ O passo a passo, e o que fazer se algo faltar, está na [etapa 1](./trilha/01_su
 
 **2. Baixe este repositório.** Na sua Jornada, clique em **Instalar** em **Primeiros passos na
 Jornada** e depois em **Abrir**. Prefere o terminal, em vez do clique? Abra outra janela (no
-Windows, o **Ubuntu**, pelo menu Iniciar, e não o PowerShell) e digite:
+Windows, o **Ubuntu**, pelo menu Iniciar, e não o PowerShell) e digite, uma linha de cada vez:
 
 ```bash
+mkdir -p ~/jornada
+cd ~/jornada
 git clone https://github.com/sudoers-ai/jornada_primeiros_passos.git
 cd jornada_primeiros_passos
 ```
+
+É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
 
 **3. Veja os comandos:** digite `make ajuda` no terminal da disciplina, dentro da Jornada, ou na
 janela do passo 2 (no Windows, o **Ubuntu**). Saída esperada: a lista, começando por `make ajuda`.
