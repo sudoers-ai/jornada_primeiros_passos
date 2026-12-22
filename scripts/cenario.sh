@@ -69,18 +69,20 @@ copiar() {   # copiar <origem> <destino sem o .anterior> [extensao]: nunca por c
   fi
   echo -e "  ${C}A versão que você tinha de $1 ficou em $destino${F}"
 }
-repos_do() { ls -d chamados/"$1"_* 2>/dev/null | grep -v '\.anterior'; }   # os repositorios de brinquedo do chamado
+repo_do() {   # o repositorio de brinquedo do chamado, so ele: outra pasta que o aluno crie ao lado nao conta
+  local r; r=$(sed -n 's/^r=\(chamados\/[A-Za-z0-9_]*\);.*/\1/p' "cenarios/$1/abrir.sh" | head -1)
+  if [ -n "$r" ] && [ -d "$r" ]; then echo "$r"; fi
+}
 retrato() {   # o que ha num repositorio: ramo, ramos e commits (ate os fora de ramo), preparado e arquivos
   ( cd "$1" 2>/dev/null || exit 0
     export GIT_DIR=.git GIT_WORK_TREE=.      # sem o .git dele, nao vale o do curso
     cat .git/HEAD; git for-each-ref; git rev-list --all --reflog | sort; git diff --cached; git diff
     find . -path ./.git -prune -o -type f -exec cksum {} + | sort ) 2>/dev/null | cksum
 }
-guardar() {   # guardar <c>: copia cada repositorio que mudou desde que o chamado abriu
-  local r
-  for r in $(repos_do "$1"); do
-    [ "$(retrato "$r")" = "$(cat "$ESTADO/$1.inicial" 2>/dev/null)" ] || copiar "$r" "$r"
-  done
+guardar() {   # guardar <c>: copia o repositorio, se mudou desde que o chamado abriu
+  local r; r=$(repo_do "$1")
+  [ -n "$r" ] || return 0
+  [ "$(retrato "$r")" = "$(cat "$ESTADO/$1.inicial" 2>/dev/null)" ] || copiar "$r" "$r"
 }
 # um arquivo de resposta em chamados/: guarda a versao anterior, se for diferente
 entregar() {   # entregar <arquivo> <conteudo>
@@ -92,7 +94,7 @@ resposta() { grep -v '^[[:space:]]*#' "$1" 2>/dev/null | tr -s '[:space:]' ' '; 
 
 # -------------------------------------------------------------- comandos
 abrir() {
-  local c="$1" x feitos=""
+  local c="$1" x repo pastas feitos=""
   if [ "$c" = 0 ]; then
     for x in $(existentes); do
       [ -f "$ESTADO/$x.aberto" ] || continue
@@ -114,16 +116,18 @@ abrir() {
   fi
   guardar "$c"
   ( CHAMADO=$c; . "cenarios/$c/abrir.sh" ) || exit 1
-  for x in $(repos_do "$c"); do retrato "$x"; done > "$ESTADO/$c.inicial"
+  repo=$(repo_do "$c"); [ -z "$repo" ] || retrato "$repo" > "$ESTADO/$c.inicial"
   agora > "$ESTADO/$c.aberto"
   rm -f "$ESTADO/$c.resolvido"
   echo
   md "cenarios/$c/chamado.md"
   echo
-  pastas=$(ls -d chamados/"$c"_* chamados/"$c".* 2>/dev/null | grep -v '\.anterior' || true)
+  pastas=$(for x in "$repo" chamados/"$c".*; do
+    case "$x" in *.anterior*) ;; ?*) [ ! -e "$x" ] || echo "     $(pwd)/$x" ;; esac
+  done)
   if [ -n "$pastas" ]; then
     echo -e "  ${N}📂 Onde fica:${F} ${C}(os caminhos do chamado são a partir de $(pwd))${F}"
-    for x in $pastas; do echo "     $(pwd)/$x"; done
+    echo "$pastas"
     echo
   fi
   echo -e "  ${N}✅ Conferir:${F} make conferir c=$c      ${N}💡 Travou?${F} make dica c=$c"

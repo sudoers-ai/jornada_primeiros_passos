@@ -30,8 +30,8 @@ Só quatro coisas. Nada de Docker nesta disciplina.
 
 A disciplina roda no **Ubuntu do WSL2**. A Jornada você instala e abre pelo PowerShell, como no
 passo 1 de «Começando em 5 minutos»: o instalador põe `git`, `make` e `python3` no Ubuntu. Se
-baixar este repositório pelo terminal, use o do **Ubuntu** e a sua pasta (`~`), e não
-`/mnt/c`: lá tudo fica lento.
+baixar este repositório pelo terminal, use o do **Ubuntu** e a pasta `~/jornada`, e
+não `/mnt/c`: lá tudo fica lento.
 
 ### 🐧 Estou no Linux ou no Mac
 
@@ -148,6 +148,9 @@ treina à vontade sem mexer no repositório do curso.
 > [chat do Cogno](https://chat.whatsapp.com/H4YLXAEe17L5ZasNJ1jmXf), e mande o certificado no grupo ou no privado do Oráculo.
 > No grupo, o Cogno responde com um link: toque nele e envie a mensagem pronta. No privado, ele responde direto.
 > Nos dois casos, o código de abertura (começa com `OS-`) chega no seu privado.
+> No app da Jornada, faça o cadastro com o mesmo e-mail e abra **Meu trabalho** neste curso. Cole o código de
+> abertura no campo **Código do Cogno** e clique em **Colar**. No fim, clique em **Entregar**, depois em
+> **Copiar a chave**, e cole essa chave de entrega no chat do Cogno.
 > É pelo Cogno que você entra na Liga e acompanha a sua jornada.
 
 Para quem mantém o repositório: [como os chamados são feitos](./cenarios/README.md).

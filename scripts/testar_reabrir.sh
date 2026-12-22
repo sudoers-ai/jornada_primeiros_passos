@@ -16,6 +16,7 @@ falhas=0
 certo() { if "${@:2}"; then echo "  ✅ $1"; else echo "  ❌ $1"; falhas=$((falhas + 1)); fi; }
 nao()   { ! "$@"; }
 abre()  { bash scripts/cenario.sh abrir "$1" > "$T/saida.log" 2>&1; }
+confere() { bash scripts/cenario.sh conferir "$1" >/dev/null 2>&1; }
 diz()   { grep -qF "$1" "$T/saida.log"; }
 limpo() { [ -z "$(git status --porcelain -- . ':!saida.log' ':!original')" ]; }
 
@@ -56,7 +57,7 @@ for r in p1_agenda p2_site p3_texto s1_config s2_calc s3_relatorio; do
   echo "dois" > $d/solto.txt; abre $c
   certo "arquivo sem commit também é guardado, e a primeira cópia não muda" \
     eval '[ -f $d.anterior2/solto.txt ] && [ "$(cabeca $d.anterior)" = "$um" ]'
-  certo "a conferência não olha as cópias" nao bash scripts/cenario.sh conferir $c >/dev/null
+  certo "a conferência não olha as cópias" nao confere $c
   certo "o git do curso não vê as cópias" limpo
 done
 
@@ -66,6 +67,17 @@ abre p3; git -C $d branch meu-ramo; abre p3
 certo "um ramo novo é guardado" git --git-dir=$d.anterior/.git show-ref -q --verify refs/heads/meu-ramo
 git -C $d commit -q --allow-empty -m perdido; git -C $d reset -q --hard HEAD~1; abre p3
 certo "um commit desfeito com reset é guardado" test -d $d.anterior2
+
+echo "  outra pasta do aluno ao lado do repositório"
+rm -rf chamados .cenarios; abre p1; d=chamados/p1_agenda
+cp -R $d "$d copia"; cp -R $d ${d}_2
+abre p1
+certo "abre de novo" diz "Chamado p1 aberto"
+certo "sem mudança no repositório, não guarda nada" test ! -e $d.anterior
+certo "«Onde fica» mostra só o repositório e a resposta" test "$(grep -c "^     $(pwd)/chamados/" "$T/saida.log")" = 2
+echo "meu" > $d/meu.txt; echo "meu" > "$d copia/meu.txt"; abre p1
+certo "com mudança, guarda o repositório" test -f $d.anterior/meu.txt
+certo "a outra pasta fica como estava" test -f "$d copia/meu.txt"
 
 echo "  a cópia falha"
 printf '#!/bin/sh\nexit 1\n' > "$T/cp"; chmod +x "$T/cp"
