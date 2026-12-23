@@ -12,6 +12,9 @@ Regras:
 
 * Os chamados de Git (`p1` em diante) trabalham num repositório próprio em `chamados/`. O repositório
   do curso nunca ganha commit: o **Atualizar** da Jornada (um `git pull`) continua funcionando.
+* Abrir de novo refaz o problema. Antes, o motor guarda o que o aluno mudou (commits, ramos e arquivos)
+  em `chamados/<pasta>.anterior`, depois `.anterior2`..., nunca por cima de outra cópia. Se a cópia
+  falhar, nada é apagado.
 * O `p1` e o `s2` sorteiam a resposta na abertura (o autor, o commit que quebra).
 * Tudo se confere em menos de um segundo, sem Docker: é a disciplina para testar a Jornada de ponta a ponta.
 

@@ -40,7 +40,7 @@ make conferir e=2
 ```
 
 Saída esperada: **✅ Etapa 2 conferida**. Na Jornada, o **Conferir** da tela **Meu trabalho** roda
-este mesmo comando.
+este mesmo comando, e só o clique nesse botão conta para a entrega.
 
 <!-- videos:inicio -->
 ## 🎬 Vídeos desta etapa

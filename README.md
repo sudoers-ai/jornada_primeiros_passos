@@ -30,8 +30,8 @@ Só quatro coisas. Nada de Docker nesta disciplina.
 
 A disciplina roda no **Ubuntu do WSL2**. A Jornada você instala e abre pelo PowerShell, como no
 passo 1 de «Começando em 5 minutos»: o instalador põe `git`, `make` e `python3` no Ubuntu. Se
-baixar este repositório pelo terminal, use o do **Ubuntu** e a sua pasta (`~`), e não
-`/mnt/c`: lá tudo fica lento.
+baixar este repositório pelo terminal, use o do **Ubuntu** e a pasta `~/jornada`, e
+não `/mnt/c`: lá tudo fica lento.
 
 ### 🐧 Estou no Linux ou no Mac
 
@@ -56,16 +56,34 @@ git clone https://github.com/sudoers-ai/jornada_app.git ~/.local/share/jornada
 bash ~/.local/share/jornada/install.sh
 ```
 
+**Depois, abra a Jornada:**
+
+* instalou pelo PowerShell: feche o PowerShell, abra de novo e digite `jornada` (ou use o
+  atalho **Jornada** da área de trabalho);
+* instalou pelo Ubuntu ou no Mac: digite `jornada` ali mesmo. Se aparecer «command not found»,
+  digite `~/.local/bin/jornada`.
+
+A Jornada abre no navegador. Deixe essa janela do terminal aberta.
+
 O passo a passo, e o que fazer se algo faltar, está na [etapa 1](./trilha/01_sua_maquina/README.md).
 
-**2. Baixe este repositório.** Na sua Jornada, clique em **Instalar** na disciplina. No terminal:
+**2. Baixe este repositório.** Na sua Jornada, clique em **Instalar** em **Primeiros passos na
+Jornada** e depois em **Abrir**. Prefere o terminal, em vez do clique? Abra outra janela (no
+Windows, o **Ubuntu**, pelo menu Iniciar, e não o PowerShell) e digite, uma linha de cada vez:
 
 ```bash
+mkdir -p ~/jornada
+cd ~/jornada
 git clone https://github.com/sudoers-ai/jornada_primeiros_passos.git
 cd jornada_primeiros_passos
 ```
 
-**3. Veja os comandos:** `make ajuda`. Saída esperada: a lista, começando por `make ajuda`.
+É a mesma pasta do botão **Instalar**, então a Jornada reconhece a cópia. Se ela já estiver aberta, recarregue a página.
+
+Já baixou em outra pasta e ainda não clicou em **Instalar**? No terminal, crie a pasta com `mkdir -p ~/jornada`, mova o curso com `mv ~/jornada_primeiros_passos ~/jornada/` (se você baixou em outro lugar, troque `~/jornada_primeiros_passos` por ele) e recarregue a página. Se já clicou, peça ajuda na Recepção da Liga antes de mover.
+
+**3. Veja os comandos:** digite `make ajuda` no terminal da disciplina, dentro da Jornada, ou na
+janela do passo 2 (no Windows, o **Ubuntu**). Saída esperada: a lista, começando por `make ajuda`.
 
 > **Se deu errado:** "make: command not found" quer dizer que falta o `make` (veja os pré-requisitos).
 
@@ -80,6 +98,8 @@ cd jornada_primeiros_passos
 | [3 · Git: o repositório é do curso, o trabalho é seu](./trilha/03_git/README.md) | `status`, `log` e a pasta `meu/` | `make conferir e=3` |
 | [4 · Comandos com campos](./trilha/04_comandos/README.md) | um comando que pede o seu nome | `make conferir e=4` |
 | [5 · O seu repositório: status, diff, commit e push](./trilha/05_seu_repositorio/README.md) | cria um repositório, faz commits e envia com push | `make conferir e=5` |
+
+Para a entrega contar, clique em **Conferir** no app da Jornada. O `make conferir` no terminal serve para você ver o que falta.
 
 ## 🧭 Onde eu parei? Fiz certo?
 
@@ -114,7 +134,7 @@ São 9, em três níveis, e juntos são um minicurso de Git:
 | `make cenario c=j1` | abre o chamado `j1`: cria o problema e mostra o pedido |
 | `make dica c=j1` | a próxima dica (são 3: onde olhar, o que fazer, como resolver) |
 | `make conferir c=j1` | resolveu? |
-| `make cenario c=0` | desfaz os chamados abertos (os seus arquivos ficam) |
+| `make cenario c=0` | desfaz os chamados abertos (os seus arquivos ficam; ao abrir de novo, o que você mudou fica guardado, como em `chamados/p2_site.anterior`) |
 
 Do `p1` em diante, cada chamado cria um repositório pequeno em `chamados/`, só dele: você
 treina à vontade sem mexer no repositório do curso.
@@ -123,11 +143,18 @@ treina à vontade sem mexer no repositório do curso.
 > **Meu trabalho**. Lá o chamado tem relógio, cada dica mostra o custo antes de abrir e
 > cada chamado resolvido vale tokens de conhecimento da Liga.
 
-> 👥 **Ainda não é da Liga?** Entre no grupo da Liga no WhatsApp e fale com o Cogno:
-> [chat do Cogno](https://chat.whatsapp.com/H4YLXAEe17L5ZasNJ1jmXf). É pelo Cogno que você entra na
-> Liga e acompanha a sua jornada. Antes, faça o seu cadastro em [Entrar na Liga](https://sudoers-ai.github.io/#/entrar)
-> e mande o certificado no grupo ou no privado do Oráculo: o Cogno dá as boas-vindas e entrega, no
-> privado, o código de abertura de Primeiros passos (começa com `OS-`).
+> 👥 **Ainda não é da Liga?** Primeiro, faça o seu cadastro em [Entrar na Liga](https://sudoers-ai.github.io/#/entrar):
+> você recebe o seu certificado de aluno. Depois, entre no grupo da Liga no WhatsApp, o
+> [chat do Cogno](https://chat.whatsapp.com/H4YLXAEe17L5ZasNJ1jmXf), copie a mensagem do seu certificado, inteira,
+> e cole no grupo ou no privado do Oráculo.
+> No grupo, o Cogno responde com um link: toque nele e envie a mensagem pronta. No privado, ele responde direto.
+> Nos dois casos, o código de abertura (começa com `OS-`) chega no seu privado.
+> No app da Jornada, faça o cadastro com o mesmo e-mail e abra **Meu trabalho** neste curso. Cole o código de
+> abertura no campo **Código do Cogno** e clique em **Colar**. No fim, clique em **Entregar**, depois em
+> **Copiar a chave**, e cole essa chave de entrega no grupo da Liga, e não no privado do Oráculo.
+> O Cogno pode fazer uma pergunta: segure a mensagem dele, toque em **Responder** e mande só a letra. Depois ele
+> devolve o crédito (começa com `CREDITO-`): copie a mensagem inteira e cole no mesmo campo **Código do Cogno**.
+> É pelo Cogno que você entra na Liga e acompanha a sua jornada.
 
 Para quem mantém o repositório: [como os chamados são feitos](./cenarios/README.md).
 

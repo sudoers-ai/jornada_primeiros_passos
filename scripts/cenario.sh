@@ -9,6 +9,8 @@
 #   make cenarios         os chamados: abertos, resolvidos e as dicas vistas
 #   make cenario c=0      desfaz os chamados abertos (os seus arquivos ficam)
 #
+# Abrir de novo refaz o problema: o que voce mudou fica antes em chamados/, com .anterior no nome.
+#
 # Cada chamado e uma pasta em cenarios/<c>/ (veja cenarios/README.md). O
 # estado fica em .cenarios/, fora do git. O repositorio nao cuida de pontos
 # nem do relogio: isso e da Jornada.
@@ -56,24 +58,47 @@ commit_como() {   # commit_como <pasta> <autor> <dia AAAA-MM-DD> <mensagem>
       GIT_COMMITTER_NAME="$2" GIT_COMMITTER_EMAIL="$email" GIT_COMMITTER_DATE="$quando" git commit -q -m "$4" )
 }
 limpo() { [ -z "$(git -C "$1" status --porcelain)" ]; }
+# ---- antes de apagar ou trocar algo que o aluno mudou, uma copia: .anterior, .anterior2, .anterior3...
+copiar() {   # copiar <origem> <destino sem o .anterior> [extensao]: nunca por cima de outra copia
+  local destino="$2.anterior${3:-}" n=2
+  while [ -e "$destino" ]; do destino="$2.anterior$n${3:-}"; n=$((n + 1)); done
+  mkdir -p chamados
+  if ! cp -Rp "$1" "$destino" 2>/dev/null; then
+    rm -rf "$destino"      # so a copia pela metade
+    recusa "Não consegui guardar a sua versão de $1. Nada foi apagado."
+  fi
+  echo -e "  ${C}A versão que você tinha de $1 ficou em $destino${F}"
+}
+repo_do() {   # o repositorio de brinquedo do chamado, so ele: outra pasta que o aluno crie ao lado nao conta
+  local r; r=$(sed -n 's/^r=\(chamados\/[A-Za-z0-9_]*\);.*/\1/p' "cenarios/$1/abrir.sh" | head -1)
+  if [ -n "$r" ] && [ -d "$r" ]; then echo "$r"; fi
+}
+retrato() {   # o que ha num repositorio: ramo, ramos e commits (ate os fora de ramo), preparado e arquivos
+  ( cd "$1" 2>/dev/null || exit 0
+    export GIT_DIR=.git GIT_WORK_TREE=.      # sem o .git dele, nao vale o do curso
+    cat .git/HEAD; git for-each-ref; git rev-list --all --reflog | sort; git diff --cached; git diff
+    find . -path ./.git -prune -o -type f -exec cksum {} + | sort ) 2>/dev/null | cksum
+}
+guardar() {   # guardar <c>: copia o repositorio, se mudou desde que o chamado abriu
+  local r; r=$(repo_do "$1")
+  [ -n "$r" ] || return 0
+  [ "$(retrato "$r")" = "$(cat "$ESTADO/$1.inicial" 2>/dev/null)" ] || copiar "$r" "$r"
+}
 # um arquivo de resposta em chamados/: guarda a versao anterior, se for diferente
 entregar() {   # entregar <arquivo> <conteudo>
   mkdir -p chamados
-  if [ -f "$1" ] && [ "$(cat "$1")" != "$2" ]; then
-    cp "$1" "${1%.*}.anterior.${1##*.}"
-    echo -e "  ${C}A versão que você tinha de $1 ficou em ${1%.*}.anterior.${1##*.}${F}"
-  fi
+  if [ -f "$1" ] && ! printf '%s\n' "$2" | cmp -s - "$1"; then copiar "$1" "${1%.*}" ".${1##*.}"; fi
   printf '%s\n' "$2" > "$1"
 }
 resposta() { grep -v '^[[:space:]]*#' "$1" 2>/dev/null | tr -s '[:space:]' ' '; }   # o arquivo sem os comentarios
 
 # -------------------------------------------------------------- comandos
 abrir() {
-  local c="$1" x feitos=""
+  local c="$1" x repo pastas feitos=""
   if [ "$c" = 0 ]; then
     for x in $(existentes); do
       [ -f "$ESTADO/$x.aberto" ] || continue
-      ( CHAMADO=$x; . "cenarios/$x/desfazer.sh" )
+      ( CHAMADO=$x; . "cenarios/$x/desfazer.sh" ) || exit 1
       rm -f "$ESTADO/$x.aberto"; feitos="$feitos $x"
     done
     if [ -z "$feitos" ]; then echo "  Nenhum chamado aberto. Para ver todos: make cenarios"; return 0; fi
@@ -89,16 +114,20 @@ abrir() {
     fi
     cp "cenarios/$c/consulta.sql" "chamados/$c.sql"
   fi
+  guardar "$c"
   ( CHAMADO=$c; . "cenarios/$c/abrir.sh" ) || exit 1
+  repo=$(repo_do "$c"); [ -z "$repo" ] || retrato "$repo" > "$ESTADO/$c.inicial"
   agora > "$ESTADO/$c.aberto"
   rm -f "$ESTADO/$c.resolvido"
   echo
   md "cenarios/$c/chamado.md"
   echo
-  pastas=$(ls -d chamados/"$c"_* chamados/"$c".* 2>/dev/null | grep -v '\.anterior\.' || true)
+  pastas=$(for x in "$repo" chamados/"$c".*; do
+    case "$x" in *.anterior*) ;; ?*) [ ! -e "$x" ] || echo "     $(pwd)/$x" ;; esac
+  done)
   if [ -n "$pastas" ]; then
     echo -e "  ${N}📂 Onde fica:${F} ${C}(os caminhos do chamado são a partir de $(pwd))${F}"
-    for x in $pastas; do echo "     $(pwd)/$x"; done
+    echo "$pastas"
     echo
   fi
   echo -e "  ${N}✅ Conferir:${F} make conferir c=$c      ${N}💡 Travou?${F} make dica c=$c"
